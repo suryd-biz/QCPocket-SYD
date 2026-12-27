@@ -32,28 +32,15 @@ jobs:
         with:
           gradle-version: '8.11.1'
 
-      - name: Prepare Release Keystore
+      - name: Decode Release Keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "Using persistent GitHub Secrets keystore..."
-            echo "$KEYSTORE_BASE64" | base64 --decode > app/release.keystore
-            echo "SIGN_MODE=persistent" >> $GITHUB_ENV
-          else
-            echo "::warning::KEYSTORE_BASE64 belum diisi di GitHub Secrets. Membuat temporary keystore agar build tetap sukses. Isi 4 Secrets untuk update APK permanen tanpa uninstall."
-            keytool -genkeypair -v \
-              -keystore app/release.keystore \
-              -storepass qcpocketsyd2026 \
-              -alias qcpocket_syd \
-              -keypass qcpocketsyd2026 \
-              -keyalg RSA -keysize 2048 -validity 10000 \
-              -dname "CN=QCPocket SYD, OU=QC, O=SYD, L=Maumere, S=NTT, C=ID"
-            echo "SIGN_MODE=temporary" >> $GITHUB_ENV
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::KEYSTORE_BASE64 belum diisi di GitHub Secrets!"
+            exit 1
           fi
+          echo "$KEYSTORE_BASE64" | base64 --decode > app/release.keystore
 
       - name: Build Signed Release APK
         env:
@@ -61,12 +48,7 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: |
-          if [ "$SIGN_MODE" = "temporary" ]; then
-            KEYSTORE_PASSWORD=qcpocketsyd2026 KEY_ALIAS=qcpocket_syd KEY_PASSWORD=qcpocketsyd2026 gradle assembleRelease --no-daemon
-          else
-            gradle assembleRelease --no-daemon
-          fi
+        run: gradle assembleRelease --no-daemon
 
       - name: Rename Versioned APK
         run: |
@@ -77,17 +59,10 @@ jobs:
           echo "TAG_NAME=v${VERSION}" >> $GITHUB_ENV
           ls -lh "${APK_NAME}"
 
-      - name: Upload Build Artifact (Retensi 7 Hari)
-        uses: actions/upload-artifact@v5
-        with:
-          name: ${{ env.APK_FILE }}
-          path: ${{ env.APK_FILE }}
-          retention-days: 7
-
       - name: Publish to GitHub Releases
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release create "${{ env.TAG_NAME }}" "${{ env.APK_FILE }}" \
             --title "QCPocket SYD ${{ env.TAG_NAME }}" \
-            --notes "Offline Android QC Pocket Calculator + Database Master RKS SR NTT (518 halaman: 47 modul SNI vs RKS, 13 tabel teknis, 30 Outline Spec, 36 konflik RFI, 51 istilah kamus). Mode signing: ${{ env.SIGN_MODE }}."
+            --notes "Offline Android QC Pocket Calculator + Database Master RKS SR NTT (518 halaman: 47 modul SNI vs RKS, 13 tabel teknis, 30 Outline Spec, 36 konflik RFI, 51 istilah kamus)."
