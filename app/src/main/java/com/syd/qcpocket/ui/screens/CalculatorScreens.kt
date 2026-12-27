@@ -267,10 +267,7 @@ private fun ConcreteGradeCalcContent(db: RksMasterDatabase) {
             }
 
             CopySummaryButton(
-                summaryText = "Konversi Mutu Beton (QCPocket SYD)
-• K = $kInput kg/cm²
-• fc' = $fcInput MPa
-• Faktor konversi = 0,083 (SNI/RKS SR NTT)"
+                summaryText = "Konversi Mutu Beton (QCPocket SYD)\n• K = $kInput kg/cm²\n• fc' = $fcInput MPa\n• Faktor konversi = 0,083 (SNI/RKS SR NTT)"
             )
         }
 
@@ -307,11 +304,7 @@ private fun ConcreteGradeCalcContent(db: RksMasterDatabase) {
                 )
             )
             CopySummaryButton(
-                summaryText = "Cek Uji Silinder Beton (SNI 2847 / RKS SR NTT)
-• Target fc': $targetFc MPa
-• Data 3 Uji: $s1, $s2, $s3 MPa
-• Rata-rata: ${res.avg3.fmt(2)} MPa | Min: ${res.minVal.fmt(2)} MPa (batas ${res.minLimit.fmt(2)} MPa)
-• Status: ${if (res.passed) "LULUS" else "TIDAK LULUS"}"
+                summaryText = "Cek Uji Silinder Beton (SNI 2847 / RKS SR NTT)\n• Target fc': $targetFc MPa\n• Data 3 Uji: $s1, $s2, $s3 MPa\n• Rata-rata: ${res.avg3.fmt(2)} MPa | Min: ${res.minVal.fmt(2)} MPa (batas ${res.minLimit.fmt(2)} MPa)\n• Status: ${if (res.passed) "LULUS" else "TIDAK LULUS"}"
             )
         }
 
@@ -343,12 +336,7 @@ private fun ConcreteGradeCalcContent(db: RksMasterDatabase) {
                 )
             )
             CopySummaryButton(
-                summaryText = "Cek Core Drill Beton (RKS Psl 2.5.13.8)
-• Target fc': $targetFc MPa
-• 3 Core: $s1, $s2, $s3 MPa
-• Rata-rata: ${res.avg3.fmt(2)} MPa (syarat >=${res.avgLimit.fmt(2)})
-• Minimum: ${res.minVal.fmt(2)} MPa (syarat >=${res.minLimit.fmt(2)})
-• Status: ${if (res.passed) "LULUS" else "TIDAK LULUS"}"
+                summaryText = "Cek Core Drill Beton (RKS Psl 2.5.13.8)\n• Target fc': $targetFc MPa\n• 3 Core: $s1, $s2, $s3 MPa\n• Rata-rata: ${res.avg3.fmt(2)} MPa (syarat >=${res.avgLimit.fmt(2)})\n• Minimum: ${res.minVal.fmt(2)} MPa (syarat >=${res.minLimit.fmt(2)})\n• Status: ${if (res.passed) "LULUS" else "TIDAK LULUS"}"
             )
         }
     }
@@ -425,11 +413,7 @@ private fun RebarCalcContent(
             onRfiClick = onOpenRfiId
         )
         CopySummaryButton(
-            summaryText = "Hitung Besi Tulangan SNI 2052 (QCPocket SYD)
-• Diameter: D$selectedD (${res.kgPerMeter.fmt(3)} kg/m)
-• $qtyStr bh × $lenStr m = ${res.totalLengthM.fmt(1)} m'
-• Berat Bersih: ${res.netWeightKg.fmt(2)} kg
-• Berat Pesan (+$wasteStr%): ${res.orderWeightKg.fmt(2)} kg (${res.totalBars12m} btg @12m)"
+            summaryText = "Hitung Besi Tulangan SNI 2052 (QCPocket SYD)\n• Diameter: D$selectedD (${res.kgPerMeter.fmt(3)} kg/m)\n• $qtyStr bh × $lenStr m = ${res.totalLengthM.fmt(1)} m'\n• Berat Bersih: ${res.netWeightKg.fmt(2)} kg\n• Berat Pesan (+$wasteStr%): ${res.orderWeightKg.fmt(2)} kg (${res.totalBars12m} btg @12m)"
         )
     } else {
         NotionCard {
@@ -469,11 +453,7 @@ private fun RebarCalcContent(
         }
         res.banners.forEach { ValidationBannerCard(it, onRfiClick = onOpenRfiId) }
         CopySummaryButton(
-            summaryText = "Cek Rasio Tulangan ${if (isColumn) "Kolom" else "Balok"} (QCPocket SYD)
-• Penampang: ${widthMm}×${heightMm} mm (Ag = ${res.agMm2.fmt(0)} mm²)
-• Tulangan: ${barCount}D$ratioD (As = ${res.asMm2.fmt(1)} mm²)
-• Rasio ρ = ${res.rhoPercent.fmt(2)}%
-• Status: ${res.banners.firstOrNull()?.title.orEmpty()}"
+            summaryText = "Cek Rasio Tulangan ${if (isColumn) "Kolom" else "Balok"} (QCPocket SYD)\n• Penampang: ${widthMm}×${heightMm} mm (Ag = ${res.agMm2.fmt(0)} mm²)\n• Tulangan: ${barCount}D$ratioD (As = ${res.asMm2.fmt(1)} mm²)\n• Rasio ρ = ${res.rhoPercent.fmt(2)}%\n• Status: ${res.banners.firstOrNull()?.title.orEmpty()}"
         )
     }
 }
@@ -553,10 +533,7 @@ private fun ConcreteVolumeCalcContent(onOpenRfiId: (String) -> Unit) {
     res.banners.forEach { ValidationBannerCard(it, onRfiClick = onOpenRfiId) }
 
     CopySummaryButton(
-        summaryText = "Volume Beton & Kuota Silinder (QCPocket SYD)
-• Volume Bersih: ${res.netVolumeM3.fmt(2)} m³ | Pesan (+$wasteStr%): ${res.orderVolumeM3.fmt(2)} m³
-• Mixer 7 m³: ${res.readyMixTrucks7m3} truk | Carmix 3,5 m³: ${res.carmixBatches35m3} batch
-• Wajib Benda Uji: ${res.sampleSets} sampel = ${res.totalCylinders} silinder Ø15×30 cm"
+        summaryText = "Volume Beton & Kuota Silinder (QCPocket SYD)\n• Volume Bersih: ${res.netVolumeM3.fmt(2)} m³ | Pesan (+$wasteStr%): ${res.orderVolumeM3.fmt(2)} m³\n• Mixer 7 m³: ${res.readyMixTrucks7m3} truk | Carmix 3,5 m³: ${res.carmixBatches35m3} batch\n• Wajib Benda Uji: ${res.sampleSets} sampel = ${res.totalCylinders} silinder Ø15×30 cm"
     )
 }
 
@@ -624,10 +601,7 @@ private fun MasonryFinishCalcContent(onOpenRfiId: (String) -> Unit) {
     res.banners.forEach { ValidationBannerCard(it, onRfiClick = onOpenRfiId) }
 
     CopySummaryButton(
-        summaryText = "Kebutuhan Dinding & Plester (${zone.label})
-• Luas Bersih: ${res.netWallAreaM2.fmt(2)} m² | Plester ($sides sisi): ${res.plasterAreaM2.fmt(2)} m²
-• Bata Ringan: ${res.aacBlocksCount} bh | Thinbed 40kg: ${res.thinbedSacks40kg} zak
-• Plester Instan 50kg: ${res.instantPlasterSacks50kg} zak | Konv. (${plasterMm}mm): ${res.convCementSacks40kg.fmt(1)} zak PC + ${res.convSandM3.fmt(2)} m³ pasir"
+        summaryText = "Kebutuhan Dinding & Plester (${zone.label})\n• Luas Bersih: ${res.netWallAreaM2.fmt(2)} m² | Plester ($sides sisi): ${res.plasterAreaM2.fmt(2)} m²\n• Bata Ringan: ${res.aacBlocksCount} bh | Thinbed 40kg: ${res.thinbedSacks40kg} zak\n• Plester Instan 50kg: ${res.instantPlasterSacks50kg} zak | Konv. (${plasterMm}mm): ${res.convCementSacks40kg.fmt(1)} zak PC + ${res.convSandM3.fmt(2)} m³ pasir"
     )
 }
 
@@ -700,12 +674,7 @@ private fun RoadAsphaltCalcContent(db: RksMasterDatabase) {
     }
 
     CopySummaryButton(
-        summaryText = "Kebutuhan Jalan Kawasan MDP 2024 (${lenStr}m × ${widthStr}m = ${res.areaM2.fmt(1)} m²)
-• LFA B (${lfaBStr}mm): ${res.lfaBSolidM3.fmt(1)} m³ padat (${res.lfaBLooseM3.fmt(1)} m³ gembur)
-• LFA A (${lfaAStr}mm): ${res.lfaASolidM3.fmt(1)} m³ padat (${res.lfaALooseM3.fmt(1)} m³ gembur)
-• Prime Coat (${primeStr} L/m²): ${res.primeCoatLiters.fmt(0)} L (${res.primeCoatDrums200L.fmt(1)} drum)
-• HRS-WC (${hrsStr}mm, BJ ${bjStr}): ${res.hrswcTonase.fmt(2)} Ton
-• Uji Wajib: Sand Cone ${res.sandConePerLayerPoints} titik/lapis | Core Drill ${res.coreDrillPoints} titik"
+        summaryText = "Kebutuhan Jalan Kawasan MDP 2024 (${lenStr}m × ${widthStr}m = ${res.areaM2.fmt(1)} m²)\n• LFA B (${lfaBStr}mm): ${res.lfaBSolidM3.fmt(1)} m³ padat (${res.lfaBLooseM3.fmt(1)} m³ gembur)\n• LFA A (${lfaAStr}mm): ${res.lfaASolidM3.fmt(1)} m³ padat (${res.lfaALooseM3.fmt(1)} m³ gembur)\n• Prime Coat (${primeStr} L/m²): ${res.primeCoatLiters.fmt(0)} L (${res.primeCoatDrums200L.fmt(1)} drum)\n• HRS-WC (${hrsStr}mm, BJ ${bjStr}): ${res.hrswcTonase.fmt(2)} Ton\n• Uji Wajib: Sand Cone ${res.sandConePerLayerPoints} titik/lapis | Core Drill ${res.coreDrillPoints} titik"
     )
 }
 
@@ -753,10 +722,6 @@ private fun DrainageCalcContent(onOpenRfiId: (String) -> Unit) {
     res.banners.forEach { ValidationBannerCard(it, onRfiClick = onOpenRfiId) }
 
     CopySummaryButton(
-        summaryText = "Cek Drainase U-Ditch ${size.label} (DOC-04)
-• Panjang: $lenStr m (${res.unitsCount} unit @1,2 m)
-• Invert Hulu $zUpStr m -> Hilir $zDownStr m | Slope = ${res.slopePercent.fmt(2)}%
-• Lebar Galian Wajib: ${res.trenchWidthM.fmt(2)} m | Pasir Alas Padat: ${res.sandBeddingSolidM3.fmt(2)} m³
-• Batas Error Leveling Optis: +- ${res.maxOpticalErrorMm.fmt(2)} mm"
+        summaryText = "Cek Drainase U-Ditch ${size.label} (DOC-04)\n• Panjang: $lenStr m (${res.unitsCount} unit @1,2 m)\n• Invert Hulu $zUpStr m -> Hilir $zDownStr m | Slope = ${res.slopePercent.fmt(2)}%\n• Lebar Galian Wajib: ${res.trenchWidthM.fmt(2)} m | Pasir Alas Padat: ${res.sandBeddingSolidM3.fmt(2)} m³\n• Batas Error Leveling Optis: +- ${res.maxOpticalErrorMm.fmt(2)} mm"
     )
 }
