@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Sober Editorial White Card (12dp style) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,26 L74,26 Q80,26 80,32 L80,76 Q80,82 74,82 L34,82 Q28,82 28,76 L28,32 Q28,26 34,26 Z" />
+    <!-- Top Calculator Display Strip (Notion Purple) -->
+    <path
+        android:fillColor="#6E44FF"
+        android:pathData="M35,33 L73,33 Q74,33 74,34 L74,47 Q74,48 73,48 L35,48 Q34,48 34,47 L34,34 Q34,33 35,33 Z" />
+    <!-- Checkmark inside display -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M45,40.5 L51.5,44.5 L63.5,36.5" />
+    <!-- Pastel Grid Keys -->
+    <path android:fillColor="#FDE047" android:pathData="M35,54 h10 v10 h-10 z" />
+    <path android:fillColor="#DCFCE7" android:pathData="M49,54 h10 v10 h-10 z" />
+    <path android:fillColor="#FFE8D6" android:pathData="M63,54 h10 v10 h-10 z" />
+    <path android:fillColor="#E0F2FE" android:pathData="M35,67 h10 v9 h-10 z" />
+    <path android:fillColor="#EDE9FE" android:pathData="M49,67 h24 v9 h-24 z" />
+</vector>

@@ -1,0 +1,3011 @@
+{
+  "metadata": {
+    "schema_version": "1.0.0",
+    "project_name": "Pembangunan Sekolah Rakyat Tahap IIIb Provinsi Nusa Tenggara Timur-1",
+    "locations": [
+      "Kabupaten Sikka",
+      "Kabupaten Nagekeo",
+      "Kabupaten Sumba Tengah"
+    ],
+    "total_source_pages": 518,
+    "source_documents": [
+      {
+        "code": "DOC-01",
+        "filename": "01. RKS PERSIAPAN DAN PEKERJAAN STRUKTUR.pdf",
+        "pages": 125
+      },
+      {
+        "code": "DOC-02",
+        "filename": "02. RKS PEKERJAAN ARSITEKTUR.pdf",
+        "pages": 138
+      },
+      {
+        "code": "DOC-03",
+        "filename": "03. RKS PEKERJAAN MEP.pdf",
+        "pages": 140
+      },
+      {
+        "code": "DOC-04",
+        "filename": "04. RKS PEKERJAAN KAWASAN.pdf",
+        "pages": 62
+      },
+      {
+        "code": "DOC-05",
+        "filename": "05. OUTLINE SPECIFICATION.pdf",
+        "pages": 53
+      }
+    ],
+    "target_app": "QC Pocket Calculator & Referensi Toleransi SNI + RKS SR NTT (Offline Android)",
+    "language": "id-ID",
+    "notes": "Database siap pakai untuk parsing offline (Kotlinx.serialization / Gson / Room pre-populated DB). Dilengkapi mode perbandingan SNI vs RKS Proyek, Kamus Istilah, dan Peringatan Konflik RFI."
+  },
+  "document_hierarchy": {
+    "rfi_warning": true,
+    "rfi_id": "RFI-019",
+    "versions_in_rks": [
+      {
+        "sumber": "DOC-01 Bab A Psl 1.2 (Hal. 1)",
+        "urutan": [
+          "1. Adendum Kontrak",
+          "2. Surat Perjanjian",
+          "3. Daftar Kuantitas dan Harga (DKH/BoQ)",
+          "4. Surat Penawaran",
+          "5. Syarat-Syarat Khusus Kontrak (SSKK)",
+          "6. Syarat-Syarat Umum Kontrak (SSUK)",
+          "7. Spesifikasi Teknis (RKS)",
+          "8. Gambar-gambar",
+          "9. Dokumen Penawaran Penyedia"
+        ]
+      },
+      {
+        "sumber": "DOC-05 OS Struktur Hal. 1 (Kontrak Lumsum)",
+        "aturan": "Tidak ada hierarki; Gambar, BQ/RAB, RKS, OS, dan Aanwijzing berkedudukan setara. Jika berbeda, berlaku ketentuan yang paling menjamin fungsi, mutu, keamanan, dan keandalan (Perencana berhak memutuskan)."
+      },
+      {
+        "sumber": "DOC-05 OS Struktur Hal. 1 (Kontrak Harga Satuan)",
+        "aturan": "Hierarki 1 (setara): BQ/RAB, RKS, OS, Aanwijzing. Hierarki 2: Gambar Kerja."
+      },
+      {
+        "sumber": "DOC-04 RKS Kawasan Psl 1.8 & 2.6 (Hal. 37, 61)",
+        "aturan": "Menyatakan Gambar Kerja mengalahkan RKS (berlawanan dengan DOC-01, DOC-03 Bab 10 IPAL, dan DOC-05)."
+      }
+    ],
+    "mandatory_governance": [
+      "Setiap ketidaksesuaian antar-dokumen wajib diajukan lewat RFI tertulis sebelum pelaksanaan; dilarang berasumsi sendiri.",
+      "Approval material wajib mendapat persetujuan minimum Konsultan Perencana (bukan hanya MK/PPK). Mekanisme: digital (PDF/WA/Email) atau fisik (kurir).",
+      "Wajib melibatkan Konsultan Perencana untuk Review Desain sesuai keunikan masing-masing lokasi (Sikka, Nagekeo, Sumba Tengah).",
+      "Prioritas material dalam negeri ber-TKDN (minimal 40% pada MEP; radius <= 1.000 km). Jika spesifikasi setara, nilai TKDN lebih tinggi menjadi prioritas."
+    ]
+  },
+  "divisions": [
+    {
+      "code": "PRE",
+      "name": "Persiapan & Administrasi QC",
+      "source": "DOC-01 (Bab A & B), DOC-05"
+    },
+    {
+      "code": "STR",
+      "name": "Pekerjaan Struktur",
+      "source": "DOC-01 (Bab C), DOC-05 (OS Struktur)"
+    },
+    {
+      "code": "ARS",
+      "name": "Pekerjaan Arsitektur",
+      "source": "DOC-02 (Bab D), DOC-05 (OS Arsitektur)"
+    },
+    {
+      "code": "MEP",
+      "name": "Mekanikal, Elektrikal & Plambing",
+      "source": "DOC-03 (Bab 1-12/16), DOC-05 (OS MEP)"
+    },
+    {
+      "code": "KWS",
+      "name": "Pekerjaan Penataan Kawasan",
+      "source": "DOC-04 (Jalan & Drainase)"
+    }
+  ],
+  "qc_parameters": [
+    {
+      "id": "PRE-001",
+      "divisi": "Persiapan",
+      "sub_divisi": "Administrasi & Approval",
+      "pekerjaan": "Persetujuan Material (Material Approval)",
+      "parameter": "Alur & Tenggat Pengajuan Contoh Bahan",
+      "standar_sni": "Sesuai dokumen kontrak / RMPK Permen PUPR 10/2021",
+      "syarat_rks": "Wajib disetujui Konsultan Perencana sebagai persetujuan minimum. Ajukan sampel maks. 3 minggu sebelum kerja (3 buah/produk); keputusan MK maks. 7 hari kalender.",
+      "acuan_utama": "RKS",
+      "referensi_rks": "DOC-01 Bab A Psl 1.7, 9.2-9.4 (Hal. 2, 8); DOC-05 OS Str Hal. 1",
+      "catatan_qc": "Approval yang hanya diteken MK/PPK tanpa Perencana dapat ditolak Perencana di kemudian hari dan wajib dibongkar tanpa biaya tambah.",
+      "has_rfi_conflict": false,
+      "rfi_ids": [],
+      "tags": [
+        "approval",
+        "material",
+        "sampel",
+        "perencana"
+      ]
+    },
+    {
+      "id": "PRE-002",
+      "divisi": "Persiapan",
+      "sub_divisi": "Administrasi & Approval",
+      "pekerjaan": "Pengajuan Gambar Kerja (Shop Drawing)",
+      "parameter": "Batas Waktu Penyerahan Sebelum Pelaksanaan",
+      "standar_sni": "Umum proyek 14 hari sebelum pelaksanaan",
+      "syarat_rks": "Umum/Struktur/Arsitektur: paling lambat 2 minggu (14 hari) sebelum kerja. Khusus MEP: minimal 30 hari sebelum kerja (wajib berbasis BIM, rangkap 3-5 set).",
+      "acuan_utama": "RKS",
+      "referensi_rks": "DOC-01 Bab A Psl 6.3 (Hal. 6); DOC-03 Bab 1 Psl 1.2.6 (Hal. 7-8)",
+      "catatan_qc": "Untuk MEP, jika MK/Perencana tidak memberi jawaban tertulis dalam 3x24 jam, risiko kekeliruan beralih ke MK/Perencana (DOC-03 Hal. 11).",
+      "has_rfi_conflict": true,
+      "rfi_ids": [
+        "RFI-025"
+      ],
+      "tags": [
+        "shop drawing",
+        "bim",
+        "tenggat"
+      ]
+    },
+    {
+      "id": "PRE-003",
+      "divisi": "Persiapan",
+      "sub_divisi": "Pengukuran & Bouwplank",
+      "pekerjaan": "Tugu Patok Dasar (Bench Mark) & Bouwplank",
+      "parameter": "Dimensi & Penempatan Patok Ukur",
+      "standar_sni": "SNI 19-6724-2002 (Jaringan Kontrol Horizontal)",
+      "syarat_rks": "BM beton bertulang 20x20 cm tertanam 1 m (permanen). Bouwplank kayu Borneo/Kelas II 3x15 cm diserut rata atas, patok 5/7 jarak 1,5 m (tertanam beton cor), dipasang 150 cm dari as dinding terluar.",
+      "acuan_utama": "RKS",
+      "referensi_rks": "DOC-01 Bab B Psl 2.4-2.6 (Hal. 15)",
+      "catatan_qc": "Penentuan elevasi & sudut wajib memakai Waterpass/Theodolite/Total Station terkalibrasi (pythagoras benang hanya untuk bagian kecil seizin MK).",
+      "has_rfi_conflict": false,
+      "rfi_ids": [],
+      "tags": [
+        "bench mark",
+        "bm",
+        "bouwplank",
+        "pengukuran"
+      ]
+    },
+    {
+      "id": "PRE-004",
+      "divisi": "Persiapan",
+      "sub_divisi": "Sarana Tapak & K3",
+      "pekerjaan": "Pagar Proyek, Direksikeet MK & APAR",
+      "parameter": "Tinggi Pagar, Luas Kantor MK & Keselamatan",
+      "standar_sni": "Permen PUPR No. 10/2021 (SMKK)",
+      "syarat_rks": "Pagar RPP/Metal Sheet tinggi min. 2,4 m. Kantor MK +-85 m2 (rangka kamper 6/10 & 6/14, atap zincalume 0,45 mm + insulasi 5 mm). APAR min. 2 tabung @4-6 kg (Psl 2.1.2) & 4 tabung 20 kg/cm2 (Psl 2.12.2). Agregat disimpan dalam kotak berdinding papan.",
+      "acuan_utama": "RKS",
+      "referensi_rks": "DOC-01 Bab B Psl 2.1, 2.11-2.13 (Hal. 13, 22-23)",
+      "catatan_qc": "Dilarang menyimpan material di luar pagar proyek atau menyimpan material yang telah ditolak MK.",
+      "has_rfi_conflict": false,
+      "rfi_ids": [],
+      "tags": [
+        "pagar",
+        "direksikeet",
+        "apar",
+        "k3"
+      ]
+    },
+    {
+      "id": "STR-001",
+      "divisi": "Struktur",
+      "sub_divisi": "Pekerjaan Tanah",
+      "pekerjaan": "Galian Tanah Struktur & Mekanis",
+      "parameter": "Kemiringan Lereng, Toleransi Profil & Jarak Alat Berat",
+      "standar_sni": "SNI 8460:2017 (Persyaratan Perancangan Geoteknik)",
+      "syarat_rks": "Kemiringan lereng 10 derajat ke luar (Bab B) / min. 1H:1V (Bab C). Toleransi profil lereng maks. 10 cm. Alat berat dilarang beroperasi <1,5 m dari tepi galian. Over-excavation ditutup pasir urug lapis 5 cm disiram air hingga jenuh.",
+      "acuan_utama": "RKS",
+      "referensi_rks": "DOC-01 Bab B Psl 2.7-2.8 (Hal. 17-18); Bab C Psl 1.3.7 (Hal. 3)",
+      "catatan_qc": "Galian di dekat lalu lintas wajib rambu malam (drum cat putih + lampu merah/kuning). Sisa akar tak mudah lapuk hanya boleh ditinggal jika >=1 m di bawah dasar fondasi. Tanah jelek bawah MAT diganti pasir hingga min. 30 cm di atas MAT.",
+      "has_rfi_conflict": false,
+      "rfi_ids": [],
+      "tags": [
+        "galian",
+        "lereng",
+        "over excavation",
+        "tanah"
+      ]
+    },
+    {
+      "id": "STR-002",
+      "divisi": "Struktur",
+      "sub_divisi": "Pekerjaan Tanah",
+      "pekerjaan": "Urugan & Pemadatan Tanah Bangunan",
+      "parameter": "Syarat Material, Tebal Lapis, OMC, Kepadatan & CBR",
+      "standar_sni": "SNI 1743:2008 (Modified Proctor), SNI 2828:2011 (Sand Cone), SNI 1966:2008",
+      "syarat_rks": "Bebas batu >=5/7 cm, bukan tanah A-7-6/CH, Nilai Aktif <=1,25 (uji tiap 1.000 m3). Sampel quarry min. 3 titik @kedalaman 1 m. Tebal lapis maks. 30 cm (mesin gilas) / 15 cm (stamper >=25 kg). Kepadatan >=90% Modified Proctor (AASHTO T99). CBR >=4% (Bab B) vs >=6% & kohesi >=0,5 kg/cm2 (OS Struktur).",
+      "acuan_utama": "RFI_NEEDED",
+      "referensi_rks": "DOC-01 Bab B Psl 2.9; Bab C Psl 1.4 (Hal. 4-7); DOC-05 OS Str Hal. 3",
+      "catatan_qc": "Konflik OMC: <= +2% OMC (Bab B) vs -3% s/d +1% OMC (Bab C). Jika timbunan di atas tanah sangat lunak >=1,5 m wajib pasang cerucuk dia. 10 cm, L=4 m, jarak 30 cm dua arah. Uji kepadatan tiap lapis sesuai SNI 2828 + CBR lapangan di lapis terakhir.",
+      "has_rfi_conflict": true,
+      "rfi_ids": [
+        "RFI-006",
+        "RFI-022"
+      ],
+      "tags": [
+        "urugan",
+        "pemadatan",
+        "cbr",
+        "omc",
+        "cerucuk",
+        "sand cone"
+      ]
+    },
+    {
+      "id": "STR-003",
+      "divisi": "Struktur",
+      "sub_divisi": "Beton Struktural",
+      "pekerjaan": "Mutu Beton, WCR, Semen & Fly Ash",
+      "parameter": "Kuat Tekan, Faktor Air Semen & Komposisi Campuran",
+      "standar_sni": "SNI 2847:2019, SNI 6880:2016, SNI 2049:2015",
+      "syarat_rks": "Struktur utama (pondasi, kolom, balok, pelat, tangga, ramp): fc' 25 MPa (Ready-Mix / Carmix di OS, takaran wajib kg/m3). Lantai kerja: rabat 1 PC:3 Ps:5 Kr / B0. WCR maks. 0,40 (wajib plasticizer). Kadar semen min. 320 kg/m3 (Psl 2.2.3) vs 390 kg/m3 (Psl 2.5.11). Fly ash: 15% (pile cap, tie beam, suspended slab) & maks. 10% (struktur atas).",
+      "acuan_utama": "RFI_NEEDED",
+      "referensi_rks": "DOC-01 Bab C Psl 2.2.1, 2.2.3, 2.5.10-2.5.11 (Hal. 11, 20-21, 38-39); DOC-05 OS Str Hal. 1-2",
+      "catatan_qc": "Untuk area paparan air laut/payau (Kelas C2/S1-S3 SNI 2847:2019 Tabel 19.3.2.1), mutu wajib naik hingga 28-35 MPa. Batching plant min. 50 m3/jam, akurasi timbangan <=0,5%.",
+      "has_rfi_conflict": true,
+      "rfi_ids": [
+        "RFI-002"
+      ],
+      "tags": [
+        "mutu beton",
+        "fc 25",
+        "wcr",
+        "semen",
+        "fly ash",
+        "carmix"
+      ]
+    },
+    {
+      "id": "STR-004",
+      "divisi": "Struktur",
+      "sub_divisi": "Beton Struktural",
+      "pekerjaan": "Penyimpanan Material Beton (Semen, Agregat, Admixture)",
+      "parameter": "Umur Simpan, Kadar Lumpur & Kebersihan",
+      "standar_sni": "SNI 2049:2015, ASTM C33, SNI 6880:2016",
+      "syarat_rks": "Semen: simpan maks. 60 hari, alas min. 30 cm, tumpuk maks. 2 m (10 sak), 1 merek; ditolak keluar <=2x24 jam. Admixture simpan maks. 6 bulan. Agregat kasar: lumpur <=1% (lebih wajib cuci), pipih <=20%, substansi merusak <=3%, >30 mm izin MK. Pasir: lumpur <=5%, bebas pasir laut, FM 2,0-3,2. Sampel awal 15 kg tiap agregat (14 hari sebelum cor).",
+      "acuan_utama": "RKS",
+      "referensi_rks": "DOC-01 Bab C Psl 2.2.1.2, 2.5.3-2.5.4 (Hal. 9-10, 35-37)",
+      "catatan_qc": "Perhatikan typo FM pasir tertulis '2 sampai 32' (seharusnya 2,0-3,2). Air campur wajib uji lab dan bebas air laut/garam.",
+      "has_rfi_conflict": true,
+      "rfi_ids": [
+        "RFI-008"
+      ],
+      "tags": [
+        "semen",
+        "agregat",
+        "lumpur",
+        "pasir",
+        "admixture"
+      ]
+    },
+    {
+      "id": "STR-005",
+      "divisi": "Struktur",
+      "sub_divisi": "Beton Struktural",
+      "pekerjaan": "Nilai Slump Beton Segar",
+      "parameter": "Kelecakan / Workability Adukan",
+      "standar_sni": "SNI 1972:2008 (umum 75-120 mm sesuai elemen & pompa)",
+      "syarat_rks": "Psl 2.2.1.3: umum 12 +- 2 cm (100-140 mm), waterproofing integral maks. 180 +- 20 mm. Psl 2.2.3.8: pile cap/tie beam/basement slab/pelat/balok = 120 mm; dinding & kolom = 160 mm; integral waterproofing = 80 mm; max slump loss = 20 mm.",
+      "acuan_utama": "RFI_NEEDED",
+      "referensi_rks": "DOC-01 Bab C Psl 2.2.1.3 (Hal. 13, 17) vs Psl 2.2.3.8 (Hal. 21)",
+      "catatan_qc": "Wajib uji slump setiap kedatangan mixer. Penambahan air di lapangan hanya boleh jika WCR maks. & slump maks. belum terlampaui.",
+      "has_rfi_conflict": true,
+      "rfi_ids": [
+        "RFI-001"
+      ],
+      "tags": [
+        "slump",
+        "beton segar",
+        "workability"
+      ]
+    },
+    {
+      "id": "STR-006",
+      "divisi": "Struktur",
+      "sub_divisi": "Beton Struktural",
+      "pekerjaan": "Selimut Beton (Concrete Cover)",
+      "parameter": "Ketebalan Minimum Selimut Tulangan & Toleransinya",
+      "standar_sni": "SNI 2847:2019 Tabel 20.6.1.3.1 (Kontak tanah 75 mm; cuaca 40-50 mm; kolom/balok 40 mm; pelat/dinding 20 mm)",
+      "syarat_rks": "Pile cap bawah: min. 5 cm; sisi lain pile cap, footplate & tie beam: 5 cm (>=D19) / 4 cm (<=D16); Kolom: 4 cm; Balok: 4 cm; Dinding beton: 2,5 cm; Pelat beton: 2 cm. Toleransi selimut: <=3 cm maks. 5 mm; 3-10 cm maks. 10 mm.",
+      "acuan_utama": "RKS",
+      "referensi_rks": "DOC-01 Bab C Psl 2.2.3.9 (Hal. 21), Psl 2.2.7.7 (Hal. 24)",
+      "catatan_qc": "Perhatikan SNI 2847 mensyaratkan 75 mm jika beton cor langsung tanpa lantai kerja di atas tanah, sehingga lantai kerja wajib ada agar selimut 5 cm pile cap terpenuhi. Tahu beton dari beton mutu B0 atau PVC.",
+      "has_rfi_conflict": false,
+      "rfi_ids": [],
+      "tags": [
+        "selimut beton",
+        "decking",
+        "cover",
+        "pile cap",
+        "kolom",
+        "balok",
+        "pelat"
+      ]
+    },
+    {
+      "id": "STR-007",
+      "divisi": "Struktur",
+      "sub_divisi": "Beton Struktural",
+      "pekerjaan": "Pengiriman, Suhu, Pengecoran & Pemadatan Beton",
+      "parameter": "Izin Cor, Waktu Kirim, Suhu, Tinggi Jatuh & Vibrator",
+      "standar_sni": "SNI 6880:2016, SNI 2847:2019, ACI 304/309",
+      "syarat_rks": "Izin cor: 24 jam (Hal. 12) vs 48 jam (Hal. 43). Suhu maks. saat tuang: <=38°C (Hal. 14) vs <=32°C & >=5°C (Hal. 45, curing <=80°C, beda dalam-luar <=20°C). Waktu kirim: <=90 mnt / 60 mnt jika >35°C (Hal. 14) vs <=1 jam / 4 jam dgn retarder (Hal. 43). Tinggi jatuh <=1,5 m; tebal lapis <=30 cm; geser horizontal <=2 m; dibiarkan >15 mnt ditolak. Vibrator: 7.000 rpm (<180 mm) / 6.000 rpm (>180 mm), vertikal maks. miring 45°, tuntas <=15 mnt, cabut +-30 detik.",
+      "acuan_utama": "RFI_NEEDED",
+      "referensi_rks": "DOC-01 Bab C Psl 2.2.1.3 (Hal. 12-15), Psl 2.6.2-2.6.7 (Hal. 43-45)",
+      "catatan_qc": "Concrete pump min. 20 bar. Dilarang mengalirkan beton memakai vibrator, dilarang revibration, dilarang memakai peralatan berbahan aluminium, wajib vibrator cadangan di dekat lokasi cor.",
+      "has_rfi_conflict": true,
+      "rfi_ids": [
+        "RFI-003",
+        "RFI-005"
+      ],
+      "tags": [
+        "pengecoran",
+        "suhu beton",
+        "vibrator",
+        "izin cor",
+        "ready mix"
+      ]
+    },
+    {
+      "id": "STR-008",
+      "divisi": "Struktur",
+      "sub_divisi": "Beton Struktural",
+      "pekerjaan": "Pengujian Kuat Tekan Silinder & Core Drill",
+      "parameter": "Frekuensi Sampling, Kriteria Lulus & Uji Inti",
+      "standar_sni": "SNI 2847:2019 (1 uji / 115 m3; 2 silinder 15x30), SNI 1974:2011, SNI 2492",
+      "syarat_rks": "Silinder Ø15x30 cm. Frekuensi: 1 sampel/100 m3 (kolom, shearwall, kantilever >3 m, pile cap, tie beam, DPT) & 1 sampel/150 m3 (elemen lain), min. 1 sampel/hari/mutu. Tiap sampel = 10 silinder (3 @7hr, 3 @14hr, 3 @28hr + 1 cadangan). Laporan maks. 7 hari pasca uji. Lulus jika rata-rata 3 uji berurutan >=fc' dan tidak ada individu < fc'-3,5 MPa. Core drill (min. 3 core Ø>=2\"): rata-rata >=85% fc' & tidak ada satu pun <75% fc'.",
+      "acuan_utama": "RKS",
+      "referensi_rks": "DOC-01 Bab C Psl 2.2.1.3 (Hal. 13), Psl 2.5.13 (Hal. 40-42)",
+      "catatan_qc": "RKS lebih ketat dari SNI karena mewajibkan 10 silinder per sampel (3 umur uji + cadangan) dan frekuensi 1/100 m3 untuk elemen kritis. Uji pendukung bila gagal: Hammer Test (ASTM C805), UPV, Core Drill (ASTM C42), Loading Test (ACI 318).",
+      "has_rfi_conflict": false,
+      "rfi_ids": [],
+      "tags": [
+        "silinder",
+        "kuat tekan",
+        "core drill",
+        "sampling",
+        "hammer test",
+        "upv"
+      ]
+    },
+    {
+      "id": "STR-009",
+      "divisi": "Struktur",
+      "sub_divisi": "Beton Struktural",
+      "pekerjaan": "Perawatan (Curing) Beton & Beton Massa (Mass Concrete)",
+      "parameter": "Durasi Curing, Monitoring Thermocouple & Insulasi Suhu",
+      "standar_sni": "SNI 2847:2019 (min. 7 hari normal), ACI 308",
+      "syarat_rks": "Umum: wet curing terus-menerus min. 7 hari (suhu beton <=30°C) atau acrylic curing compound (kadar >=20%, ASTM C309) 5 hari. Beton Massa: w/c <0,40, tebal lapis cor <=60 cm, tanam min. 3 titik thermocouple (2 ujung, 1 tepi, tengah; 10 cm dari tulangan atas/bawah), tutup plastik + 3 lapis styrofoam (2\"+1\"+1\") + tenda. Pantau suhu: 24 jam pertama tiap 2 jam, 48 jam berikut tiap 3 jam, 7 hari berikut 4x/hari (09, 12, 17, 20). Beda suhu dalam-permukaan <20°C, turun maks. 12°C/hari.",
+      "acuan_utama": "RKS",
+      "referensi_rks": "DOC-01 Bab C Psl 2.6.13, 2.7.1-2.7.2 (Hal. 47-50)",
+      "catatan_qc": "Stek tulangan kolom/dinding pada beton massa wajib ditutup pasir & plastik agar panas tidak cepat lepas. Dilarang pakai curing compound di area finishing yang tidak kompatibel.",
+      "has_rfi_conflict": false,
+      "rfi_ids": [],
+      "tags": [
+        "curing",
+        "beton massa",
+        "mass concrete",
+        "thermocouple",
+        "styrofoam"
+      ]
+    },
+    {
+      "id": "STR-010",
+      "divisi": "Struktur",
+      "sub_divisi": "Beton Struktural",
+      "pekerjaan": "Construction Joint, Control Joint, Pour Strip & Perbaikan Cacat",
+      "parameter": "Lokasi Sambungan, Cutting Beton & Grouting Keropos/Retak",
+      "standar_sni": "SNI 2847:2019, ACI 301/318, ASTM C882",
+      "syarat_rks": "Construction joint: keyway dalam 38-40 mm, lokasi 1/3 tengah bentang (atau 2x lebar balok persimpangan), kasarkan & bonding agent. Control joint slab on grade: jarak <=6 m, potong 24 jam pasca cor, dalam 1/4 tebal pelat (typo RKS: '14 tebal'), lebar 3 mm, tulangan utama putus; dinding: jarak +-7,5 m V-groove >=20 mm. Pour strip tunggu >=7 hari. Keropos >50 mm / dalam >25 mm: pahat tegak lurus, basahi 24 jam, isi non-shrink grout. Epoxy grouting retak mayor: lekat >=14 MPa, tarik >=42 MPa, lentur >=55 MPa, tekan >=45 MPa, suhu >=10°C, garansi 1 th.",
+      "acuan_utama": "RKS",
+      "referensi_rks": "DOC-01 Bab C Psl 2.2.1.3, 2.6.10-2.6.11, 2.8, 3.2-3.4 (Hal. 15, 46-47, 50, 55-57)",
+      "catatan_qc": "Lubang snap ties diputus >=25 mm dari permukaan lalu di-grout. Smooth rubbed finish maks. 1 hari setelah buka bekisting; grout cleaned (1 PC:1,5 Ps) lembab >=36 jam. Non-slip broomed finish (ramp <6%): arah sapu tegak lurus lalu lintas.",
+      "has_rfi_conflict": true,
+      "rfi_ids": [
+        "RFI-008"
+      ],
+      "tags": [
+        "construction joint",
+        "control joint",
+        "pour strip",
+        "keropos",
+        "grouting",
+        "retak"
+      ]
+    },
+    {
+      "id": "STR-011",
+      "divisi": "Struktur",
+      "sub_divisi": "Bekisting & Toleransi Beton",
+      "pekerjaan": "Bekisting, Perancah, Camber & Reshoring",
+      "parameter": "Material, Lendutan, Anti-Lendut & Sistem Penyangga",
+      "standar_sni": "SNI 6880:2016, ACI 347",
+      "syarat_rks": "Bahan bekisting: batako/calsiboard (struktur bawah); multiplex/plywood 12 mm / pelat besi / fiberglass (struktur atas). Perancah wajib pipa baja/besi standar pabrik (DILARANG kayu/bambu). Lendutan bekisting: <L/400 (ekspos) / <L/360 (lainnya). Camber: pelat & balok 0,10% L (tengah), kantilever 0,30% L (ujung bebas). Chamfer sudut ekspos 20 mm. Minyak pelepas non-staining oil (dilarang kena besi). Reshoring: 1 lantai full shored + 2 lantai reshored, jarak tiang <=1,80 m, lepas >=21-28 hari.",
+      "acuan_utama": "RKS",
+      "referensi_rks": "DOC-01 Bab C Psl 2.2.5, 2.3.1-2.3.7, 2.3.13-2.3.14, 2.3.22 (Hal. 23-27, 29-32)",
+      "catatan_qc": "Gambar rancangan & perhitungan perancah wajib disetujui MK sebelum cor. Lihat tables_reference.formwork_stripping_times untuk jadwal umur bongkar lengkap.",
+      "has_rfi_conflict": false,
+      "rfi_ids": [],
+      "tags": [
+        "bekisting",
+        "formwork",
+        "scaffolding",
+        "camber",
+        "reshoring",
+        "bongkar"
+      ]
+    },
+    {
+      "id": "STR-012",
+      "divisi": "Struktur",
+      "sub_divisi": "Bekisting & Toleransi Beton",
+      "pekerjaan": "Toleransi Dimensi & Geometri Struktur Beton",
+      "parameter": "Penampang, Vertikalitas (Plumb), Elevasi, Kerataan & Tangga",
+      "standar_sni": "ACI 117 / SNI 6880:2016 (Penampang -6/+10 s/d +13 mm; Plumb 10 mm/3 m)",
+      "syarat_rks": "Penampang kolom/balok/pelat/dinding: -6 mm / +12 mm (DOC-01 Psl 2.3.12) vs +-5 mm (DOC-04 Psl 1.8). Panjang: <=6 m maks. 5 mm, >6 m maks. 15 mm. Siku diagonal: maks. 10 mm. Plumb: 6 mm/3 m (total 25 mm); sudut ekspos 6 mm/6 m (total 12 mm); dinding 10 mm. Elevasi bawah pelat/balok (pre-strip): 6 mm/3 m, 10 mm/6 m, total 19 mm; puncak kolom/balok/pondasi: 10 mm. Kelurusan bidang datar: <=L/1000. Bukaan/sleeve: 6 mm. Tangga: tanjakan 3 mm, injakan 6 mm (berurutan 3 mm keduanya). Beton massa: 12 mm/6 m, 19 mm/12 m, 32 mm/24 m (tertanam 64 mm).",
+      "acuan_utama": "RFI_NEEDED",
+      "referensi_rks": "DOC-01 Bab C Psl 2.2.7, 2.3.12, 2.8.6 (Hal. 24, 28-29, 50); DOC-04 Psl 1.8 (Hal. 36)",
+      "catatan_qc": "RKS jauh lebih ketat pada vertikalitas (6 mm/3 m) dan kerataan bidang datar (L/1000) dibanding standar umum. Klarifikasi konflik toleransi penampang -6/+12 mm vs +-5 mm.",
+      "has_rfi_conflict": true,
+      "rfi_ids": [
+        "RFI-020"
+      ],
+      "tags": [
+        "toleransi",
+        "plumb",
+        "vertikalitas",
+        "kerataan",
+        "elevasi",
+        "tangga",
+        "penampang"
+      ]
+    },
+    {
+      "id": "STR-013",
+      "divisi": "Struktur",
+      "sub_divisi": "Baja Tulangan",
+      "pekerjaan": "Mutu, Pengujian, Fabrikasi & Pemasangan Besi Tulangan",
+      "parameter": "Mutu BJTS, Frekuensi Uji Lab, Spacer, Sambungan & Coupler",
+      "standar_sni": "SNI 2052:2017 / SNI 2052:2024, SNI 2847:2019",
+      "syarat_rks": "Mutu BJTS 420B / BJTS 420 (fy>=420 MPa, fu>=525 MPa, fu/fy>=1,25) untuk >=D10 (D10-D32), wajib 1 pabrikan + Mill Certificate. Uji lab: 3 sampel/truk atau 30 ton (Psl 2.2.2) vs 2 sampel/25 ton/dia (Psl 2.4.5) vs tiap 20 ton untuk bore pile (Psl 7.2.3); uji boleh disaksikan daring jika lab lokal tidak ada. Simpan tak sentuh tanah & >=5 cm dari logam lain. Bar cutter & bar bender wajib (DILARANG tekuk panas; dilarang tekuk ulang <60 cm). Spacer pelat D12 @80-100 cm, dinding D8 @180-200 cm, cakar ayam @1 m. Jarak bersih paralel >=1,2x d_agregat maks. Sambungan staggered di zona tarik terkecil; coupler Tipe 2 (>=125% fy & >=100% fu) wajib jika rasio tulangan kolom >3%.",
+      "acuan_utama": "RFI_NEEDED",
+      "referensi_rks": "DOC-01 Bab C Psl 2.2.2 (Hal. 18-20), Psl 2.4 (Hal. 32-35), Psl 7.2.3 (Hal. 90); DOC-05 OS Str Hal. 2",
+      "catatan_qc": "Pengelasan struktural & las titik pada tulangan dilarang kecuali izin khusus MK (mutlak dilarang pada tulangan galvanis). Material ditolak keluar maks. 2x24 jam. Kelurusan rangka vertikal saat angkat maks. 10 mm.",
+      "has_rfi_conflict": true,
+      "rfi_ids": [
+        "RFI-004"
+      ],
+      "tags": [
+        "besi",
+        "tulangan",
+        "bjts 420",
+        "coupler",
+        "spacer",
+        "uji tarik",
+        "lengkung"
+      ]
+    },
+    {
+      "id": "STR-014",
+      "divisi": "Struktur",
+      "sub_divisi": "Struktur Baja",
+      "pekerjaan": "Material, Fabrikasi, Las, Baut HSFG, Erection & Pengecatan Baja",
+      "parameter": "Mutu Profil/Baut, NDT Las, Torsi Baut & Anti Karat",
+      "standar_sni": "SNI 1729:2020, SNI 7860:2020, SNI 7972:2020, AWS D1.1, AISC",
+      "syarat_rks": "Profil/pelat: BjP 400/ST-37/A36 (fy>=245 MPa); Pipa: STK400 (fy>=235 MPa). Angkur: A307 Gr A/F1554 Gr.36 (min. 1/3 ulir tampak). Baut HSFG: A325/A490/F3125/F10T (RKS) vs F8T (OS). Lubang baut: biasa +0,5 mm; HSFG +1,0 mm (<=M20) / +1,5 mm (>M20). Elektroda E70 low hydrogen. Camber bentang >8 m = L/1000. Tekuk dingin R>=1,5t. Preheat >=50°C (100 mm) jika suhu 0-15°C. NDT: UT 5% & RT 1% (hasil lulus). Inspeksi baut: >=10% (min. 1), torsi 0,9-1,1 T0, kalibrasi +-7% pagi-sore, uji tarik +5% AISC. Cat: Alkyd/Zinc Chromate 35/25 mikron (RKS) vs Zinc Phosphate >=60 mikron (OS); Fireproofing Spray TKA 2 jam (OS).",
+      "acuan_utama": "RFI_NEEDED",
+      "referensi_rks": "DOC-01 Bab C Psl 4 (Hal. 58-84); DOC-05 OS Str Hal. 2-3",
+      "catatan_qc": "Inspeksi bengkel min. 1x/minggu; kalibrasi meteran JIS B7512. Baut uji dilarang dipakai ulang. Jika sambungan baut+las, baut kencangkan penuh DULU. Baut sementara 1/3 (min. 2); kencangkan dari pusat ke tepi. Dilarang koreksi lubang pakai drift pin (wajib reamer); dilarang tarik kelurusan pakai bracing turnbuckle. Baja komposit dilarang dicat; area las lapangan bebas cat 200 mm; lapis cat utama & finish wajib beda warna; tunda cat jika <5°C / RH >80%.",
+      "has_rfi_conflict": true,
+      "rfi_ids": [
+        "RFI-008",
+        "RFI-022"
+      ],
+      "tags": [
+        "baja",
+        "las",
+        "ndt",
+        "ut",
+        "rt",
+        "baut",
+        "hsfg",
+        "torsi",
+        "cat baja",
+        "fireproofing"
+      ]
+    },
+    {
+      "id": "STR-015",
+      "divisi": "Struktur",
+      "sub_divisi": "Baja Ringan & Metal Deck",
+      "pekerjaan": "Rangka Atap Baja Ringan & Pelat Metal Deck",
+      "parameter": "Mutu G550, Coating AZ100/Z275, BMT & Pemasangan",
+      "standar_sni": "SNI 8399:2017 (Baja Ringan), SNI 07-2053-2006",
+      "syarat_rks": "Baja ringan: G550 (fy>=550 MPa), Galvalume AZ100 (>=100 g/m2), cetak 'SNI' & BMT tiap batang, garansi pabrikan 10 th, desain angin V_ultimit 44,9 m/dtk (Kat. Risiko IV), ring balok waterpass. Metal Deck: fy>=550 MPa, galvanis >=Z275, BMT >=0,70 mm, tinggi gelombang 50-53 mm, tipe embossed, ending pelat TCT 0,3 mm (OS), menerus >=2 bentang, propping wajib jika bentang >1,5-2 m, selimut wiremesh >=2 cm.",
+      "acuan_utama": "RKS",
+      "referensi_rks": "DOC-01 Bab C Psl 5 & 6 (Hal. 85-89); DOC-05 OS Str Hal. 2-3",
+      "catatan_qc": "Wajib surat dukungan asli PRODUSEN baja ringan (bukan toko/distributor) + hasil Engineering Design Summary passed dari software truss. Garansi 10 tahun syarat pengajuan termin.",
+      "has_rfi_conflict": false,
+      "rfi_ids": [],
+      "tags": [
+        "baja ringan",
+        "g550",
+        "az100",
+        "metal deck",
+        "bondek",
+        "z275"
+      ]
+    },
+    {
+      "id": "STR-016",
+      "divisi": "Struktur",
+      "sub_divisi": "Pondasi Dalam",
+      "pekerjaan": "Fondasi Bore Pile & Tiang Pancang (Spun Pile)",
+      "parameter": "Mutu, Toleransi Posisi/Vertikalitas, Lumpur & Stek",
+      "standar_sni": "SNI 8460:2017 (Toleransi posisi 75 mm, kemiringan 1:75 - 1:100)",
+      "syarat_rks": "Bore Pile: beton fc' 25 MPa, split <=4 cm, sampel tanah tiap lapis + ujung + (-0,5/-1/-1,5 m), endapan lumpur sebelum cor <=20 cm, aduk mixer >=5 mnt, tremie selalu terbenam, posisi COL <=5 cm (anomali baris bawah: 1 cm), vertikalitas <=1:150 (contiguous <=2 cm). Tiang Pancang/Spun Pile Ø35 cm (OS): fc' 42-52 MPa (K500-600), Mc 6,50 ton.m, Mb 9,75 ton.m, Allow Comp 117,60 ton, joint BJ37 las penuh E70XX + anti-karat, posisi COL <=7,5 cm, vertikalitas <=1:75 (1,33%), stek ke pile cap >=40D.",
+      "acuan_utama": "RFI_NEEDED",
+      "referensi_rks": "DOC-01 Bab C Psl 7 & 8 (Hal. 90-101); DOC-05 OS Str Hal. 1",
+      "catatan_qc": "Cek vertikalitas pakai theodolite 2 arah saling tegak lurus (90°). Wajib piling log & kalendering final set 10 pukulan terakhir. Angkat tiang pancang hanya di lifting points resmi.",
+      "has_rfi_conflict": true,
+      "rfi_ids": [
+        "RFI-007"
+      ],
+      "tags": [
+        "bore pile",
+        "tiang pancang",
+        "spun pile",
+        "col",
+        "vertikalitas",
+        "tremie",
+        "stek"
+      ]
+    },
+    {
+      "id": "STR-017",
+      "divisi": "Struktur",
+      "sub_divisi": "Pondasi Dalam",
+      "pekerjaan": "Pengujian Pondasi Dalam (Statik, PDA & PIT)",
+      "parameter": "Beban Uji, Kuota Uji & Kriteria Kelulusan Deformasi",
+      "standar_sni": "SNI 8460:2017 Butir 9.8, ASTM D1143, ASTM D4945, ASTM D5882",
+      "syarat_rks": "Statik (proof test 200% beban rencana di COL): kuota >=1/75 tiang (bore pile); lulus jika deformasi <=25 mm (Ø<=80 cm) atau <=4% D (Ø>80 cm), residual settlement <=12 mm. PDA: hammer 1-2% beban ultimit, wajib kalibrasi >=1 tiang statik, kuota maks. 4x dari 40% total uji (60% wajib statik). PIT (Sonic Echo): >=1/5 tiang (20% total tiang).",
+      "acuan_utama": "RKS",
+      "referensi_rks": "DOC-01 Bab C Psl 7.8 & 8.8 (Hal. 93-95, 99-101)",
+      "catatan_qc": "Titik tiang uji dipilih pada lokasi paling krusial / pelaksanaan paling mencurigakan berdasarkan persetujuan bersama Perencana dan MK.",
+      "has_rfi_conflict": false,
+      "rfi_ids": [],
+      "tags": [
+        "loading test",
+        "statik",
+        "pda",
+        "pit",
+        "uji tiang",
+        "settlement"
+      ]
+    },
+    {
+      "id": "ARS-001",
+      "divisi": "Arsitektur",
+      "sub_divisi": "Beton Non-Struktural & Dinding",
+      "pekerjaan": "Beton Non-Struktural, Bata Ringan & Beton Pendukung",
+      "parameter": "Mutu, Dimensi KP/RB, Kerataan Dinding & Angkur",
+      "standar_sni": "SNI 8640:2018 (Bata Ringan AAC), SNI 6882:2014 (Mortar), SNI 2847:2019",
+      "syarat_rks": "Beton non-struktural (KP, lintel, topping): K-225 (18,68 MPa), U24, molen, slump 5-10 cm, semen >=325 kg/m3 (area basah/atap >=360 kg/m3, WCR<=0,50), uji kubus, lindungi 3x24 jam, curing 7 hr. Bata ringan 60x20x10 cm: kuat tekan >=4,0-6,0 MPa, thinbed 3 mm, kerataan <=5 mm/2 m (V&H). Selimut beton >=25 mm. KP 10x10 (4D10, D8-20) tiap <=12 m2 (in) / <=8 m2 RKS vs 9 m2 OS (eks) / H=3 m / 3 m' parapet. RB 10x20 (4D10, D8-20) di atas semua bukaan. Angkur D10 @1 m (mencuat 20 cm, tanam >=15 cm).",
+      "acuan_utama": "RFI_NEEDED",
+      "referensi_rks": "DOC-02 Bab D Psl 1 & 2 (Hal. 1-10); DOC-05 OS Ars Hal. 4",
+      "catatan_qc": "KP & balok praktis wajib dipasang meski tak tergambar/tak ada di BQ (no kerja tambah). Usia semen maks. 6 bulan. Typo kawat bendrat >=4 mm (Hal. 4) vs >=1,25 mm (Hal. 9). Besi ditolak keluar <=24 jam.",
+      "has_rfi_conflict": true,
+      "rfi_ids": [
+        "RFI-009",
+        "RFI-023"
+      ],
+      "tags": [
+        "bata ringan",
+        "aac",
+        "kolom praktis",
+        "ring balok",
+        "thinbed",
+        "angkur",
+        "k225"
+      ]
+    },
+    {
+      "id": "ARS-002",
+      "divisi": "Arsitektur",
+      "sub_divisi": "Plesteran & Acian",
+      "pekerjaan": "Plesteran Konvensional, Mortar Instan & Acian",
+      "parameter": "Proporsi Campuran, Ketebalan, Kerataan, Tali Air & Umur Tunggu",
+      "standar_sni": "SNI 6882:2014, SNI 2837 (Pekerjaan Plesteran)",
+      "syarat_rks": "Kedap air (1 PC:2 Ps + aditif 200-250 g/40 kg PC): eksterior, bawah tanah s/d +30 cm, area basah s/d +150 cm (pakai <=30 mnt). Umum: 1 PC:4 Ps (tebal >=2 cm; >2 cm wajib kawat ayam). Instan: plester 10-15 mm, acian/skimcoat 1,5-3,0 mm. Tali air pertemuan beda bahan: 7 mm x dalam 5 mm. Kerataan: <=5 mm/2 m. Acian tunggu plester >=8 hari; siram 2x/hr selama 7 hari; cat/finishing tunggu plester >14 hari.",
+      "acuan_utama": "RKS",
+      "referensi_rks": "DOC-02 Bab D Psl 3 (Hal. 10-13); DOC-05 OS Ars Hal. 4",
+      "catatan_qc": "Plesteran DILARANG dimulai sebelum pipa listrik & plumbing tertanam selesai. Beton wajib diketrek (scratch); bidang penerima keramik wajib diberi alur horizontal.",
+      "has_rfi_conflict": false,
+      "rfi_ids": [],
+      "tags": [
+        "plesteran",
+        "acian",
+        "tali air",
+        "trasram",
+        "kawat ayam",
+        "kerataan"
+      ]
+    },
+    {
+      "id": "ARS-003",
+      "divisi": "Arsitektur",
+      "sub_divisi": "Pelapis Lantai & Dinding",
+      "pekerjaan": "Homogeneous Tile (HT) / Granite Tile Dinding & Lantai",
+      "parameter": "Mutu KW-1, Tebal, Nat, Kerataan & Cadangan Material",
+      "standar_sni": "SNI ISO 13006:2018, Permenperin 36/2024",
+      "syarat_rks": "Mutu KW-I, 1 pabrikan. Tebal >=8 mm (dinding) & >=9 mm (lantai). Ukuran 60x60 cm (lantai/dinding), 30x60 cm (tangga), 10x60 cm (plint). Perekat 1:3+aditif atau tile adhesive 2-10 mm (disarankan 3 mm). Lebar nat <=3 mm, dalam <=2 mm. Toleransi kecekungan <=2,5 mm per 2 m2. Dilarang diinjak 3x24 jam. Wajib cadangan material (attic stock) >=5% ke Owner.",
+      "acuan_utama": "RFI_NEEDED",
+      "referensi_rks": "DOC-02 Bab D Psl 4 & 9 (Hal. 13-15, 35-38); DOC-05 OS Ars Hal. 4, 6",
+      "catatan_qc": "Dilarang menyiram air semen ke permukaan HT; punggung tile terisi penuh adukan. Pakai mortar putih untuk HT/batu terang. Klarifikasi syarat rendam HT (Psl 4.3.9) karena HT berdaya serap <0,5%.",
+      "has_rfi_conflict": true,
+      "rfi_ids": [
+        "RFI-011"
+      ],
+      "tags": [
+        "ht",
+        "homogeneous tile",
+        "granite",
+        "keramik",
+        "nat",
+        "plint"
+      ]
+    },
+    {
+      "id": "ARS-004",
+      "divisi": "Arsitektur",
+      "sub_divisi": "Pelapis Lantai Khusus",
+      "pekerjaan": "Floor Hardener & Pelapis Lantai Epoxy",
+      "parameter": "Dosis, Joint Lantai, Waktu Trowel, Rasio Campur & RH Beton",
+      "standar_sni": "SNI 2049-7:2022, ASTM E1155",
+      "syarat_rks": "Floor Hardener non-metallic: 4,5-5 kg/m2 (medium) / 5-7 kg/m2 (heavy). Bentang >20 m: contraction joint potong 2 cm; >45 m: expansion joint 5-20 mm. Mesin trowel masuk saat jejak pekerja 50-70 kg sedalam 3-4 mm. Epoxy 3 lapis (Primer 3:1, Filler 4:1, Finish 3:1): kuat tekan 521 kg/cm2 (43 MPa), beton dasar >=K-225 umur >=28 hari, RH <=80%, pot life 25-35 mnt, 2 lapis bersilangan jeda >=6 jam, antar-sistem >=12 jam, orang >=12 jam, kendaraan/forklift >=7 hari.",
+      "acuan_utama": "RKS",
+      "referensi_rks": "DOC-02 Bab D Psl 10 & 11 (Hal. 38-45); DOC-05 OS Ars Hal. 6",
+      "catatan_qc": "Lantai epoxy di atas tanah wajib water vapour barrier; jangan trowel terlalu rapat; dilarang tutup semua pintu/jendela saat aplikasi. Penabur floor hardener pakai jembatan kerja (no injak beton basah).",
+      "has_rfi_conflict": true,
+      "rfi_ids": [
+        "RFI-014"
+      ],
+      "tags": [
+        "floor hardener",
+        "epoxy",
+        "trowel",
+        "rh",
+        "pot life"
+      ]
+    },
+    {
+      "id": "ARS-005",
+      "divisi": "Arsitektur",
+      "sub_divisi": "Perkerasan Luar",
+      "pekerjaan": "Concrete Paving Block",
+      "parameter": "Mutu, Pola, Kepadatan CBR, Kemiringan & Toleransi Kerataan",
+      "standar_sni": "SNI 03-0691-1996 (Bata Beton / Paving Block)",
+      "syarat_rks": "Peringkat 1, kuat tekan 450 kg/cm2 (K300-K500), serap air 3%, aus 0,09 mm/mnt. Pola Herringbone 45° untuk traffic berat/sedang; Stretcher untuk ringan. Subgrade CBR >=5%, sirtu 20 cm CBR >=25% (uji tiap 250 m2/lapis). Slope drainase >=2%. Beton alas kanstein 7 cm; abu batu kadar air <10%, tebal padat <=5 cm. Toleransi: beda tinggi antar-unit <=3 mm; gelombang <=4 mm (mistar 1,2 m); nat <=3 mm (Non-Classic) / <=5 mm (Classic & potongan).",
+      "acuan_utama": "RKS",
+      "referensi_rks": "DOC-02 Bab D Psl 12 (Hal. 45-60); DOC-05 OS Ars Hal. 9",
+      "catatan_qc": "Stamper plate jaga jarak >=100 cm dari baris akhir terbuka. Lahan landai >30% wajib pengunci kering 1:4 lebar 30 cm tiap 2 m. Tabur filler sand rutin selama 6 bulan masa interlocking.",
+      "has_rfi_conflict": true,
+      "rfi_ids": [
+        "RFI-014"
+      ],
+      "tags": [
+        "paving",
+        "paving block",
+        "herringbone",
+        "kanstein",
+        "cbr",
+        "interlocking"
+      ]
+    },
+    {
+      "id": "ARS-006",
+      "divisi": "Arsitektur",
+      "sub_divisi": "Fasad & Cladding",
+      "pekerjaan": "Fasad MCM, FCM, Bata Tempel & ACP",
+      "parameter": "Ketebalan, Pemasangan, Sealant & Garansi",
+      "standar_sni": "ASTM E84, AAMA, DIN 4109",
+      "syarat_rks": "MCM Motif Bata (240x60 mm, t=1,5-3 mm): tumpuk <=1 m, open time lem 10-15 mnt, tekan pakai roskam plastik (no palu karet), lindungi hujan 2 hr, garansi 10 th (warna 15 th), mock-up 1:1. FCM (OS): non-asbestos 9 mm, 200x50 mm, nat <=5x3 mm. Bata Tempel 3 mm khusus GSG. ACP Grade 1 (4 mm: 0,5+3+0,5 mm, >=7,64 kg/m2): PVDF 70/30 (2 lapis 25 mikron / 3 lapis 36-50 mikron), nat 12-15 mm neutral sealant, rivet @300 mm, sekrup @500 mm, cadangan 5%, garansi 20 th pabrik / 5 th aplikator.",
+      "acuan_utama": "RFI_NEEDED",
+      "referensi_rks": "DOC-02 Bab D Psl 7 & 8 (Hal. 22-34); DOC-05 OS Ars Hal. 5",
+      "catatan_qc": "Klarifikasi syarat 'pabrik di Eropa' & merek 'larson' pada ACP (RFI-012) yang bertentangan dengan prioritas TKDN & koridor merek OS.",
+      "has_rfi_conflict": true,
+      "rfi_ids": [
+        "RFI-012"
+      ],
+      "tags": [
+        "mcm",
+        "fcm",
+        "acp",
+        "fasad",
+        "pvdf",
+        "sealant"
+      ]
+    },
+    {
+      "id": "ARS-007",
+      "divisi": "Arsitektur",
+      "sub_divisi": "Waterproofing",
+      "pekerjaan": "Sistem Waterproofing Area Basah, Basement, Tangki & Atap",
+      "parameter": "Tipe Material, Tinggi Naik Dinding, Curing & Tes Rendam",
+      "standar_sni": "SNI 03-2914-1992, ASTM D412",
+      "syarat_rks": "Wajib di semua area basah tanpa kecuali (no kerja tambah), garansi 10 tahun. Integral hidrofilik: 0,8% berat semen (semen >=350 kg/m3, WCR 0,4-0,45). Crystalline: lantai 1,2 kg/m2, dinding 2x0,75 kg/m2 (2,5 kg:1 L), V-groove 25x25 mm + waterstop, curing 5-7 hr (berubah coklat karat = normal). Liquid membrane toilet: naik dinding 20 cm (Ars) vs 30 cm (Str), area shower 200 cm; tunggu 3x24 jam sebelum tes rendam (air 10 cm min. 1x24 jam). Atap dak PU: 1,5-1,6 kg/m2 (t=1-1,2 mm) 48 jam + UV topcoat 2 lapis 48 jam. OS: Tangki ekspos = Pure Polyurea food-grade; Atap ekspos = Pure Silicon.",
+      "acuan_utama": "RFI_NEEDED",
+      "referensi_rks": "DOC-01 Psl 2.2.1.3 & 2.2.4; DOC-02 Bab D Psl 13 (Hal. 60-68); DOC-05 OS Ars Hal. 7",
+      "catatan_qc": "Dilarang keras memaku patok leveling di atas lapisan waterproofing. Retak >0,3 mm & sudut wajib diperkuat serat fiberglass.",
+      "has_rfi_conflict": true,
+      "rfi_ids": [
+        "RFI-016",
+        "RFI-017"
+      ],
+      "tags": [
+        "waterproofing",
+        "crystalline",
+        "membrane",
+        "polyurea",
+        "tes rendam"
+      ]
+    },
+    {
+      "id": "ARS-008",
+      "divisi": "Arsitektur",
+      "sub_divisi": "Pintu, Jendela, Kaca & Hardware",
+      "pekerjaan": "Kusen Aluminium, Curtain Wall, Kaca, Pintu WPC/Fire Door & Hardware",
+      "parameter": "Profil, Toleransi, Defleksi, Bukaan Aman & Sertifikat TKA",
+      "standar_sni": "SNI 03-0573-1989, ASTM E283/E330/E331",
+      "syarat_rks": "Aluminium A6063-T5 (4\" tebal 1,12-1,35 mm; finished goods 70 mm), Anodized 18 mikron / Powder Coating >=50 mikron (OS), garansi 10 th. Toleransi fabrikasi: P/L <=1 mm, diagonal <=2 mm; celah dinding 10-25 mm; angkur galvanis 2 mm @600 mm. Curtain wall: lendutan <=L/175 @1200 Pa, lolos 1800 Pa. Kaca: eks >=8 mm, int 5 mm, cermin 6 mm (OS); deviasi tebal <=0,3 mm, P/L <=1,5-2 mm, siku <=1,5 mm/m, garansi 5 th. Pintu WPC >=40 mm. Fire Door TKA 2 jam (sertifikat PUPR/Damkar DKI), kusen 150x70x2 mm. Hardware SUS 304 (Nickel 8%), 5 hierarki masterkey, engsel casement (friction stay) bukaan maks. 15 cm, door closer 1,5 jt siklus.",
+      "acuan_utama": "RKS",
+      "referensi_rks": "DOC-02 Bab D Psl 15, 23, 25 (Hal. 72-76, 96-97, 101-109); DOC-05 OS Ars Hal. 5-6",
+      "catatan_qc": "Jauhkan potong besi dari aluminium (cegah karat kontak). Kontak aluminium-beton lapisi clear lacquer; kontak besi lapisi kromium. Pintu eksternal wajib buka ke luar. Kunci hilang saat proyek -> wajib ganti silinder.",
+      "has_rfi_conflict": true,
+      "rfi_ids": [
+        "RFI-014"
+      ],
+      "tags": [
+        "kusen",
+        "aluminium",
+        "curtain wall",
+        "kaca",
+        "fire door",
+        "wpc",
+        "hardware",
+        "friction stay"
+      ]
+    },
+    {
+      "id": "ARS-009",
+      "divisi": "Arsitektur",
+      "sub_divisi": "Atap, Talang & Plafon",
+      "pekerjaan": "Atap Bitumen/UPVC, Talang Galvalum/PVC, Roof Drain & Plafon UPVC",
+      "parameter": "Kemiringan, Jarak Reng, BMT Talang, Water Test & Plafon",
+      "standar_sni": "SNI 7711.1-2:2012 (Bitumen), SNI 4096:2007 (Galvalum), SNI 8153:2025",
+      "syarat_rks": "Bitumen Selulosa (t=3,0+-0,3 mm): slope >=15°, reng 27 cm (bawah) & 32 cm, overhang <=5 cm, pola susun bata, overlap >=150 mm, multiplex 12 mm + Al foil, garansi 15 th. UPVC (OS): 2,5 mm motif genteng & 10 mm double layer (Amphitheater/Selasar). Talang Galvalum: BMT >=0,50 mm (TCT >=0,55 mm), AZ100-150, braket @800-1000 mm (+150 mm dari sambungan/corong), klem tegak <=1500 mm, slope 0,2%-0,5%, overlap >=100 mm + neutral silicone + rivet Al/SUS304 @25-35 mm, expansion joint >15 m, water test stlh 24 jam. Plafon UPVC/PVC 7-8 mm, hollow galvanis 40x40 & 20x40 mm.",
+      "acuan_utama": "RFI_NEEDED",
+      "referensi_rks": "DOC-02 Bab D Psl 16-19, 27 (Hal. 77-85, 123-126); DOC-05 OS Ars Hal. 8-9",
+      "catatan_qc": "Talang galvalum DILARANG pakai sealant asam (acetic) dan DILARANG potong pakai gerinda abrasif (rusak lapisan AZ). Lampu plafon wajib penggantung independen. Konflik: Pipa talang PVC S-16 vs PVC D 4\"; Roof drain Aluminium cor (Ars) vs Cast Iron (MEP).",
+      "has_rfi_conflict": true,
+      "rfi_ids": [
+        "RFI-023",
+        "RFI-027"
+      ],
+      "tags": [
+        "atap",
+        "bitumen",
+        "upvc",
+        "talang",
+        "galvalum",
+        "roof drain",
+        "plafon"
+      ]
+    },
+    {
+      "id": "ARS-010",
+      "divisi": "Arsitektur",
+      "sub_divisi": "Finishing, Sanitair & Firestop",
+      "pekerjaan": "Pengecatan, Railing, Sanitary Ware, Cubical & Firestop",
+      "parameter": "DFT Cat, Hemat Air, Ketebalan Firestop & Larangan Bahan",
+      "standar_sni": "SNI 03-1736-2000, SNI 1740:2008, Kepmen PU 10/2000, UL 1479/2079",
+      "syarat_rks": "Cat Low VOC, uji keaslian (segel, BD, lab), garansi 5 th (lihat tabel sistem pengecatan). Railing SS 304 (typo 306) / BSP Ø38/25/18 mm, las Argon menerus. Cubical toilet phenolic 12 mm. Sanitair hemat air (konflik kloset: 1,5/3 L vs <4 L vs <6 L; kran <8-9 L/mnt), jet spray sisi kanan. Firestop wajib semua penetrasi/perimeter (no kerja tambah), garansi 1 th, rating >=4 jam: mortar tebal 9-10 cm (RKS, rasio >=2:1) vs >=63 mm (OS), foam >=127 mm, cable coating >=1600 mikron, collar/wrap pipa plastik.",
+      "acuan_utama": "RFI_NEEDED",
+      "referensi_rks": "DOC-02 Bab D Psl 5, 6, 14, 22, 24, 26; DOC-05 OS Ars Hal. 7-8",
+      "catatan_qc": "Firestop: dilarang bahan sodium silikat/larut air; insulasi pipa dilarang dipotong; produsen dilarang menjadi inspektor. Sanitair dilarang dibersihkan bahan alkali/abrasif.",
+      "has_rfi_conflict": true,
+      "rfi_ids": [
+        "RFI-010",
+        "RFI-013",
+        "RFI-023"
+      ],
+      "tags": [
+        "cat",
+        "railing",
+        "sanitary",
+        "cubical",
+        "firestop",
+        "hemat air"
+      ]
+    },
+    {
+      "id": "ARS-011",
+      "divisi": "Arsitektur",
+      "sub_divisi": "Pagar & Olahraga",
+      "pekerjaan": "Pagar Beton Precast, Roster Terakota & Prasarana Olahraga",
+      "parameter": "Mutu Panel/Kolom, Waktu Tunggu Pondasi & Toleransi Pemasangan",
+      "standar_sni": "SNI 2847:2019, SNI 2052, FIBA, FIVB",
+      "syarat_rks": "Pagar Precast: panel & kolom H beton fc' 25 MPa (K-300), panel 2400x400/450x50 mm (wiremesh U-50 Ø4-5 mm), kolom H 170/180 mm (4D10/D12, Ø6-100/150, alur 40-50 mm, tanam 600-800 mm). Umpak K-225 galian 400-500x800-1000 mm + pasir 50 mm + LC; tunggu >=3x24 jam sebelum pasang panel. Toleransi fabrikasi: P/L +-3 mm, tebal +-2 mm, lengkung <=2 mm/m. Toleransi lapangan: tegak <=+-3 mm/2 m, as <=+-5 mm, rata <=3 mm/2 m, celah <=2 mm. Roster 20x20 cm (+ kasa nyamuk Al 0,5-0,7 mm lubang 1-2,5 mm di R. Tidur). Olahraga: Basket/Voli/Mini Soccer beton + cat sport; Sepak Bola rumput Bermuda; Atletik beton berporus 6 lintasan 400 m.",
+      "acuan_utama": "RKS",
+      "referensi_rks": "DOC-02 Bab D Psl 28-30 (Hal. 126-137); DOC-05 OS Ars Hal. 4, 9-10",
+      "catatan_qc": "Celah atas kolom H wajib dikunci mortar/post cap. Gompal sudut kecil pakai polymer modified repair mortar; retak struktural/gompal luas wajib tolak.",
+      "has_rfi_conflict": false,
+      "rfi_ids": [],
+      "tags": [
+        "pagar precast",
+        "roster",
+        "olahraga",
+        "basket",
+        "voli",
+        "atletik"
+      ]
+    },
+    {
+      "id": "MEP-001",
+      "divisi": "MEP",
+      "sub_divisi": "Umum MEP",
+      "pekerjaan": "QA/QC, Perizinan, FAT, SLO & SLF MEP",
+      "parameter": "TKDN, BIM, Pengujian Pabrik & Masa Pemeliharaan",
+      "standar_sni": "PUIL 2020 (SNI 0225:2020), Permen PUPR 27/2018 (SLF), Permen PUPR 21/2021 (BGH)",
+      "syarat_rks": "TKDN >=40%, radius <=1.000 km. Wajib BIM (Shop & As-Built Drawing). Daftar material <=2 minggu pasca SPK; sampel <=2 minggu setelahnya; Shop Drawing & Delivery Schedule >=30 hari sebelum kerja; Izin kerja >=2 hari. Peralatan utama wajib FAT (Factory Visit). Wajib SLO sebelum PLN ON & dokumen SLF min. 3 set. Masa pemeliharaan: 180 hari (Bab 1) vs 1 tahun (Bab 2, 5, 7, 8); cek rutin tiap 2 minggu.",
+      "acuan_utama": "RFI_NEEDED",
+      "referensi_rks": "DOC-03 Bab 1 (Hal. 1-16)",
+      "catatan_qc": "Pemakaian air/listrik eksisting wajib meteran. Pengawasan MK di luar 08.00-16.00 & hari libur ditanggung penyedia jasa. Pelatihan operator wajib sebelum BAST-1.",
+      "has_rfi_conflict": true,
+      "rfi_ids": [
+        "RFI-025"
+      ],
+      "tags": [
+        "fat",
+        "slo",
+        "slf",
+        "bim",
+        "tkdn",
+        "pemeliharaan"
+      ]
+    },
+    {
+      "id": "MEP-002",
+      "divisi": "MEP",
+      "sub_divisi": "Listrik Arus Kuat (LAK)",
+      "pekerjaan": "PDTM 20 kV, Transformator 630 kVA & PDTR/Panel TR",
+      "parameter": "Spesifikasi Kubikel, Trafo Ester, Busbar, Breaking Capacity & Garansi",
+      "standar_sni": "PUIL 2020, IEC 62271-200, IEC 60076, SPLN D3.002-1:2007",
+      "syarat_rks": "PDTM 24/20 kV (garansi 10 th): busbar 630 A, BIL 125 kV, SF6 14,5 kA (RKS) vs VCB 16 kA (OS), plat >=2 mm, IP2X, heater <=50 W. Trafo 630 kVA Oil Ester Sintetik (garansi 15 th): Class F1 / Dd6-Dd0 (RKS) vs Class B / Dyn5 (OS), temp rise oil 60°C / winding 65°C, noise <=62 dB(A), PD <=10 pC, grounding <=1 Ohm (rod Ø20 mm, dalam >=12 m), plat 20 kV 40x80 cm. PDTR Form 3b & Panel TR Form 2b (garansi 10 th, APPI): plat 2 mm (1,5 mm wall OS), powder coating >=100 mikron RAL 7032, 5 busbar tembaga (N=1,3x In) warna PUIL 2020 (Coklat-Hitam-Abu, Biru, Hijau/Kuning), MCB >=6 kA (motor/LED Kurva D >=4 kA), MCCB >=36 kA (Ics=100% Icu), ACB >=50 kA, AFDD+RCBO (OS). Kapasitor Bank: torsi busbar 19 Nm, alarm THD >7%.",
+      "acuan_utama": "RFI_NEEDED",
+      "referensi_rks": "DOC-03 Bab 2 Psl 2.2-2.3.15 (Hal. 17-40); DOC-05 OS MEP Hal. 29-36",
+      "catatan_qc": "Tahun pembuatan trafo wajib tahun pre-order atau setelahnya (OS). Wajib Test Infra Red (Thermography) 2x: sebelum BAST-1 dan sebelum BAST-2.",
+      "has_rfi_conflict": true,
+      "rfi_ids": [
+        "RFI-029"
+      ],
+      "tags": [
+        "pdtm",
+        "trafo",
+        "lvmdp",
+        "pdtr",
+        "busbar",
+        "mcb",
+        "mccb",
+        "acb",
+        "afdd",
+        "kapasitor"
+      ]
+    },
+    {
+      "id": "MEP-003",
+      "divisi": "MEP",
+      "sub_divisi": "Listrik Arus Kuat (LAK)",
+      "pekerjaan": "Kabel TM/TR/FRC, Lampu, Stop Kontak, Grounding & Pengujian LAK",
+      "parameter": "Isolasi LSOH, Kabel Tanah, Tahanan Isolasi/Grounding & Full Load Test",
+      "standar_sni": "PUIL 2020, IEC 60502, BS 6387 CWZ, SNI 6197:2020",
+      "syarat_rks": "Kabel TM N2XSY/N2XSEbY: uji AC 30 kV/5 mnt, R>=20D, klem @100 cm. Kabel TR (garansi 15 th): LSOH, TKDN 80%, min. 2,5 mm2, 3 core. FRC: BS 6387 CWZ (950°C 2-3 jam). Lug wajib >=16 mm2; >=70 mm2 wajib press hidrolis + solder timah. Cadangan kabel daya +-1 m/ujung. Kabel tanah: dalam >=60 cm (seberang jalan >50 cm vs >80 cm + GIP 2,5x), alas pasir 15 cm + bata, patok beton 20x20x60 cm @15 m, R>=15D, DILARANG tanam malam. Tinggi: as panel 1.600 mm, saklar 1.500 mm, stop kontak 300 mm vs 400 mm (UPS warna merah). Tray hanger <=1 m. Lampu Exit/Emerg >=2 jam, Downlight CRI 95. Grounding LAK <2 Ohm (dalam >=6 m, ukur stlh 3 hari tak hujan). Megger 1.000 V >=500 kOhm. Full Load Test 3x24 jam non-stop.",
+      "acuan_utama": "RFI_NEEDED",
+      "referensi_rks": "DOC-03 Bab 2 Psl 2.3.16-2.5 (Hal. 40-50); DOC-05 OS MEP Hal. 32-39",
+      "catatan_qc": "Stop kontak area basah wajib Water Dicht (WD). Cek artefak RS 'listrik medik Modul Isyarat' (RFI-018) dan konflik grounding di-loop TN-C vs terpisah (RFI-021).",
+      "has_rfi_conflict": true,
+      "rfi_ids": [
+        "RFI-018",
+        "RFI-021",
+        "RFI-024",
+        "RFI-029"
+      ],
+      "tags": [
+        "kabel",
+        "lsoh",
+        "frc",
+        "megger",
+        "grounding",
+        "kabel tanah",
+        "full load",
+        "thermography"
+      ]
+    },
+    {
+      "id": "MEP-004",
+      "divisi": "MEP",
+      "sub_divisi": "Proteksi Petir",
+      "pekerjaan": "Sistem Penyalur Petir & Pentanahan Petir",
+      "parameter": "Konfigurasi, Down Conductor, Tahanan Tanah & Perizinan",
+      "standar_sni": "SNI 03-7015-2004, SNI IEC 62305-1:2013, SNI IEC 62561",
+      "syarat_rks": "Konvensional Sangkar Faraday (OS: Splitzen tembaga 99,9%, wajib sertifikat SNI IEC 62561) + Surge Arrester di panel. Down conductor BCC 70 mm2 (4 titik, menerus tanpa sambungan) + ground loop atap & dasar. Sumur grounding tiap 15-30 m, copper/copper bonded rod Ø>=1\" (>250 mikron) dalam >=12 m, sambungan Cadweld (OS), wajib bak kontrol. Tahanan tanah: <1 Ohm (RKS Hal. 52, 55) vs <2 Ohm (RKS Hal. 53 & OS). Wajib izin Depnaker, uji Grounding Resistance & Continuity.",
+      "acuan_utama": "RFI_NEEDED",
+      "referensi_rks": "DOC-03 Bab 3 (Hal. 51-55); DOC-05 OS MEP Hal. 39",
+      "catatan_qc": "Konflik: RKS mencampur Faraday vs ESE radius 100 m, tinggi tiang 0,5/1/2 m, serta grounding terpisah vs di-loop dengan listrik.",
+      "has_rfi_conflict": true,
+      "rfi_ids": [
+        "RFI-021",
+        "RFI-022_PETIR"
+      ],
+      "tags": [
+        "petir",
+        "faraday",
+        "splitzen",
+        "grounding",
+        "cadweld",
+        "depnaker"
+      ]
+    },
+    {
+      "id": "MEP-005",
+      "divisi": "MEP",
+      "sub_divisi": "Diesel Generating Set",
+      "pekerjaan": "Genset 300 kVA Prime Power, Bahan Bakar, Exhaust & Load Bank",
+      "parameter": "Operasi AMF, Kebisingan, Isolasi Knalpot & Tahapan Uji Beban",
+      "standar_sni": "SNI 03-7018-2001, DIN 6270 A, PUIL 2020",
+      "syarat_rks": "1 unit 300 kVA Prime Silent CBU, garansi 5 th, 1.500 RPM (toleransi <=2%), Isolasi Class H, overload 10% (1 jam/12 jam). Auto start 10-15 dtk (Bab 4) vs 1-2 dtk (Bab 2); PLN normal tetap pikul beban >=15 mnt + cooling down 300 dtk (Bab 4) vs >=5 mnt (Bab 2). Spring mounting eff. >=95%. Kebisingan <=65 dB @3 m ujung exhaust. Exhaust isolasi Rockwool 50 mm (60 kg/m3) + Al jacketing 1000°C sampai 50 cm dari ujung. Cerobong radiator BJLS 100 + wiremesh. Tangki solar 500 L & 1000 L (plat 8 mm di OS), pipa >12 m wajib flange. Load Bank Test 9 jam 15 mnt (0%-25%-50%-75%-100%-110%-100% + sudden load) + Building Load 2x24 jam. Izin Depnaker & ESDM.",
+      "acuan_utama": "RFI_NEEDED",
+      "referensi_rks": "DOC-03 Bab 4 (Hal. 56-64); DOC-05 OS MEP Hal. 31-32",
+      "catatan_qc": "Exhaust fan ruang genset wajib otomatis MATI saat genset beroperasi. Anomali BBM tertulis 247 L/jam untuk 300 kVA (wajib RFI).",
+      "has_rfi_conflict": true,
+      "rfi_ids": [
+        "RFI-023_GENSET"
+      ],
+      "tags": [
+        "genset",
+        "amf",
+        "load bank",
+        "exhaust",
+        "rockwool",
+        "solar"
+      ]
+    },
+    {
+      "id": "MEP-006",
+      "divisi": "MEP",
+      "sub_divisi": "Fire Alarm",
+      "pekerjaan": "Sistem Deteksi & Alarm Kebakaran (MCFA, Detektor & Total Flooding)",
+      "parameter": "Jenis Detektor per Ruang, Ruang Bebas, Pemasangan & Uji",
+      "standar_sni": "SNI 03-3985-2005, NFPA 72 (2019), NFPA 2001, UL/FM/EN54",
+      "syarat_rks": "Addressable/Semi-Addressable MCFA (garansi 5 th, UL/FM), event log 3200. Total Flooding kons. 39,3% <=60 dtk (OS: IG-541). Heat (ROR/Fixed 57°C): cakupan 25-46 m2, hanya untuk tinggi <=3 m (Koridor, ME, Pantry, Genset). Smoke Photoelectric: 50-92 m2 (spot <=7,5 m; beam 7,5-20 m). CO2 NDIR (0-2000 ppm, 1 unit/300 m2): Ruang Kelas/Rapat/Perpus (+Smoke) & Kantin (+Heat). Tinggi MCP/Bell/Lamp = 1,5 m; Bell >=85 dB @3 m; ruang bebas sekitar detektor >=0,6 m. TB plat 1,2 mm merah. Konduit PVC HI Ø20 mm terpisah; kabel STP AWG #18 1 pair & FRC. Interlock ke Tata Suara, Listrik, AC/Fan. Tes 1 per 1 detektor & per zona.",
+      "acuan_utama": "RKS",
+      "referensi_rks": "DOC-03 Bab 5 (Hal. 65-73); DOC-05 OS MEP Hal. 40-43",
+      "catatan_qc": "Software pemrograman MCFA & panduan NFPA 72/SNI wajib tersedia. OS menambah Short Circuit Isolator Module & UPS efisiensi >=96%.",
+      "has_rfi_conflict": false,
+      "rfi_ids": [],
+      "tags": [
+        "fire alarm",
+        "mcfa",
+        "smoke detector",
+        "heat detector",
+        "co2",
+        "nfpa 72"
+      ]
+    },
+    {
+      "id": "MEP-007",
+      "divisi": "MEP",
+      "sub_divisi": "ICT / Data / GPON, CCTV & Tata Suara",
+      "pekerjaan": "Jaringan Data/GPON, IP CCTV & Public Address / Evakuasi",
+      "parameter": "Batas Panjang Kabel, Pemisahan Tray, Retensi CCTV & Akustik",
+      "standar_sni": "ANSI/TIA-568, ISO/IEC 11801, EN 54-24, Perkapolda 2/2015",
+      "syarat_rks": "ICT/GPON: garansi kabel 25 th, tes Fluke DSP 500; UTP Cat 6 permanent link <=90 m / channel <=100 m; konduit PVC HI Ø20 mm (isi <=40%, klem @50 cm); jarak tray elektrikal-elektronik >=300 mm; MDFTP grounding <=1 Ohm + alas karet 2 mm; OS upgrade ke GPON OS2 + OLT/ONU + Wi-Fi 6 (802.11ax) + IP-PBX. CCTV (garansi 5 th): retensi >=30 hari, pre/post alarm 45 mnt, Dome/Bullet IP66/67 IK10 WDR 120-130 dB (4 MP RKS vs 8 MP OS), hanger kamera wajib ke dak beton, grounding panel NYA 4 mm2 / sentral 50 mm2. Tata Suara (garansi 5 th): +15 dB di atas NL, interlock FA evakuasi dwibahasa, klem plafon 60 cm / shaft 100 cm, kabel FRC speaker evakuasi, uji impedansi; OS tambah Paket Speaker Masjid.",
+      "acuan_utama": "RFI_NEEDED",
+      "referensi_rks": "DOC-03 Bab 6-8 (Hal. 74-95); DOC-05 OS MEP Hal. 43-53",
+      "catatan_qc": "Spesifikasi komputer/server di RKS (Win 7 32-bit, DDR2, Win Server 2003) sudah usang—gunakan spesifikasi OS (i5, RTX 8 GB, RAM 16-32 GB, Win 10/11 Pro, Server Xeon Silver DDR4/5) melalui RFI.",
+      "has_rfi_conflict": true,
+      "rfi_ids": [
+        "RFI-030",
+        "RFI-031"
+      ],
+      "tags": [
+        "lan",
+        "gpon",
+        "utp",
+        "fluke",
+        "cctv",
+        "tata suara",
+        "evac",
+        "tray"
+      ]
+    },
+    {
+      "id": "MEP-008",
+      "divisi": "MEP",
+      "sub_divisi": "Plambing & IPAL",
+      "pekerjaan": "Air Bersih, Air Kotor/Bekas/Hujan, WTP & IPAL",
+      "parameter": "Jenis Pipa, Slope, Desinfeksi, Tes Tekan/Rendam & Baku Mutu Air",
+      "standar_sni": "SNI 8153:2025, Permenkes No. 2/2023, Permen LH 68/2016",
+      "syarat_rks": "GWT GRP/FRP 325 m3, Roof Tank 25 m3. Pipa: Air Bersih PPR PN-10 (OS: PN-10/16, fit PN-20); Air Panas PPR PN-20 (OS: PN-25); Taman HDPE; Kotor/Hujan PVC AW; Vent PVC AW (RKS) vs Kelas D (OS); Kitchen Acoustic PP (OS). Belokan 90° air kotor wajib 2x elbow 45° + CO. Slope limbah: toilet 1-2%, bangunan & luar 1%. P-Trap water seal >=8 cm; FD >=50 mm. Pipa tanah >=60 cm, pasir 15-30 cm, seberang jalan selubung >=2x dia. Katup >=12 bar + Valve Tag metal. Starter motor >=5 HP Star-Delta. Desinfeksi: 50 mg/L klorin 24 jam atau 200 mg/L 1 jam. Tes tekan air bersih: 12 atm selama 8 jam (segmen <=100 m); tes rendam air kotor/vent 8 jam; tes GWT 24 jam. Baku mutu wajib 19 parameter Permenkes 2/2023. IPAL: Bio Media System (OS), barang tolak keluar <=24 jam.",
+      "acuan_utama": "RFI_NEEDED",
+      "referensi_rks": "DOC-03 Bab 9 & 10 (Hal. 96-111); DOC-05 OS MEP Hal. 11-19",
+      "catatan_qc": "Dilarang menempatkan sambungan pipa di dalam beton/dinding; dilarang memakai pipa untuk grounding; gagang katup dilarang menukik; rubber flexible joint dilarang penguat kain (wajib nilon). Notifikasi uji >=3 hari kerja. Pasal 10.3 IPAL hilang di DOC-03.",
+      "has_rfi_conflict": true,
+      "rfi_ids": [
+        "RFI-018",
+        "RFI-027",
+        "RFI-028",
+        "RFI-032"
+      ],
+      "tags": [
+        "plambing",
+        "ppr",
+        "pvc",
+        "tes tekan",
+        "desinfeksi",
+        "permenkes",
+        "ipal",
+        "slope"
+      ]
+    },
+    {
+      "id": "MEP-009",
+      "divisi": "MEP",
+      "sub_divisi": "Pemadam Kebakaran",
+      "pekerjaan": "Sistem Hydrant, Sprinkler & APAR",
+      "parameter": "Pompa NFPA 20, Pipa Sch 40, Sambungan Las/Ulir & Uji Hidrostatik",
+      "standar_sni": "SNI 03-1745-2000, SNI 03-3989-2000, SNI 6570:2023, NFPA 10/13/14/20",
+      "syarat_rks": "Wet system +-11 kg/cm2, garansi pompa 5 th, izin Damkar & sertifikat Depnaker Pressure Tank. Ground tank 170 m3 (GRP vs SS di OS). Pompa: Jockey 25 GPM / 125 m; Main Electric & Diesel 1.000 GPM / 110 m (End Suction RKS vs Horizontal Split Case OS; kurva NFPA shutoff <=140%, @150% >=65%). Pipa: Black Steel Sch 40 (>65 mm las bersertifikat, <=65 mm ulir 3 putaran + henep/zinc white; OS: grooved joint UL/FM; luar tertanam >=80 cm wrapping bitumen vs HDPE PN-20). Katup >=16K; Air Valve Ø25 mm di titik tertinggi. Ruang longgar >=50 mm; celah selubung >=25 mm. Sprinkler 57°C (RKS) vs 68°C umum / 93°C dapur (OS). Uji hidrostatik: 15 ATM selama 4 jam terus-menerus tanpa turun tekanan.",
+      "acuan_utama": "RFI_NEEDED",
+      "referensi_rks": "DOC-03 Bab 11 (Hal. 112-123); DOC-05 OS MEP Hal. 20-27",
+      "catatan_qc": "Konflik besar antara DOC-03 Bab 11 dan DOC-05 OS MEP (tipe pompa, bahan tangki, pipa luar, suhu sprinkler, ukuran IHB, Siamese 2-way vs 4-way, APAR 3 kg vs 15 kg/CO2). Wajib RFI sebelum pemesanan.",
+      "has_rfi_conflict": true,
+      "rfi_ids": [
+        "RFI-026",
+        "RFI-031"
+      ],
+      "tags": [
+        "hydrant",
+        "sprinkler",
+        "nfpa 20",
+        "sch 40",
+        "15 atm",
+        "apar",
+        "damkar"
+      ]
+    },
+    {
+      "id": "MEP-010",
+      "divisi": "MEP",
+      "sub_divisi": "Tata Udara (HVAC)",
+      "pekerjaan": "AC Split/VRF, Pemipaan Refrigerant R410A, Kondensat, Ducting & Fan",
+      "parameter": "Brazing N2, Tes Tekan 600 psi, Isolasi, Ducting BJLS & Kebisingan",
+      "standar_sni": "SNI 03-6572-2001, SNI 6390:2020, SMACNA, ASHRAE, ASTM B280",
+      "syarat_rks": "Garansi instalasi 1 th, kompresor 5 th. Suhu desain 20-24°C (Hal. 126) vs 25+-1°C (Hal. 127), RH 50-60%. Noise: NC 23-35 (kamar) / 40-45 (kantor/koridor); indoor 29-49 dBA, outdoor <=68 dBA, fan <=60 dB (>60 dB wajib silencer). COP VRF >=4,4, index ratio <=130%. Pipa refrigerant Tembaga ASTM B280 (R410A): brazing WAJIB alirkan gas N2, DILARANG tekuk pipa (wajib elbow), tes tekan N2 >=600 psi selama 2x24 jam + flushing N2 sebelum pasang isolasi. Isolasi neoprene 0,5\" (robek >40 cm ganti baru; kena matahari bungkus Al foil). Pipa kondensat slope >=1%, isolasi Styrofoam + Al foil. Pressurized fan tangga ducting BJLS 0,8 mm; sambungan fan wajib flexible terpal. OS tambah Dumbwaiter 300 kg & Fire Rated Duct Coating dapur.",
+      "acuan_utama": "RFI_NEEDED",
+      "referensi_rks": "DOC-03 Bab 16 (Hal. 124-133); DOC-05 OS MEP Hal. 28-29",
+      "catatan_qc": "Klarifikasi sistem AC utama (Single Split vs VRF vs Chiller). Ukuran ducting di gambar adalah ukuran bersih sisi dalam.",
+      "has_rfi_conflict": true,
+      "rfi_ids": [
+        "RFI-028_HVAC"
+      ],
+      "tags": [
+        "ac",
+        "hvac",
+        "vrf",
+        "r410a",
+        "brazing",
+        "nitrogen",
+        "600 psi",
+        "bjls",
+        "ducting"
+      ]
+    },
+    {
+      "id": "KWS-001",
+      "divisi": "Kawasan",
+      "sub_divisi": "Jalan Lingkungan",
+      "pekerjaan": "Galian Tanah Dasar (Subgrade) & Urugan Pilihan Jalan",
+      "parameter": "MDP 2024, CBR, Kepadatan, Cross-Fall, Toleransi & Proof Riding",
+      "standar_sni": "MDP No. 03/M/BM/2024 (Mutlak, NO MDP 2017), SNI 1743:2008, SNI 2828:2011, SNI 2411:2008",
+      "syarat_rks": "Subgrade: stripping top soil 15-20 cm, bebas batu >10 cm, CBR soaked 4 hr >=5%, kepadatan >=95% Modified Proctor. Urugan pilihan: lolos #200 <=15%, PI <=6%, LL <=35%, CBR soaked >=10%, gembur <=20 cm/lapis, kepadatan >=95% MDD. Cross-fall 2-3%, OMC +-2%. Vibratory Roller >=10 Ton, overlap >=30 cm, >=8 passes, <=4 km/jam (lintasan 1 & 8 statis). Toleransi elevasi +10/-20 mm, rata <=20 mm (mistar 3 m), tebal kurang <=10%. Uji: Sand Cone & DCP >=1 titik/50 m + Proof Riding truk >=8 Ton.",
+      "acuan_utama": "RKS",
+      "referensi_rks": "DOC-04 Psl 1.1-1.3 (Hal. 1-13)",
+      "catatan_qc": "Sisakan 5 cm terakhir galian excavator untuk dipotong Motor Grader. Kekurangan lebar dilarang ditambal tempel di tepi (wajib potong lereng mekanis). Ban dump truck wajib disemprot air di gerbang proyek.",
+      "has_rfi_conflict": false,
+      "rfi_ids": [],
+      "tags": [
+        "mdp 2024",
+        "subgrade",
+        "selected fill",
+        "cbr",
+        "dcp",
+        "proof riding",
+        "sand cone"
+      ]
+    },
+    {
+      "id": "KWS-002",
+      "divisi": "Kawasan",
+      "sub_divisi": "Jalan Lingkungan",
+      "pekerjaan": "Lapis Fondasi Agregat (LFA) Kelas B & Kelas A",
+      "parameter": "Tebal Padat, CBR, Abrasi Los Angeles, Kepadatan 100% & Kerataan",
+      "standar_sni": "MDP 03/M/BM/2024 Bagan Desain-4, SNI 2417:2008, SNI 1744:2012",
+      "syarat_rks": "LFA B (150 mm padat / 180-200 mm gembur): CBR >=35%, LA Abrasion <=40%, PI <=6%, LL <=25%, elevasi +0/-20 mm. LFA A (150 mm padat / 180-200 mm gembur): CBR >=100%, LA Abrasion <=30%, PI NP/<=4%, LL <=25%, elevasi +-10 mm, kerataan mistar 3 m <=10 mm (Psl 1.4) vs <=5 mm (Psl 1.8). DILARANG campur manual/bucket excavator di jalan (wajib Pugmill/Grader) & dilarang hampar A+B sekaligus. Wheel loader >=2,5 m3. Sand Cone per lapis >=1 titik/50 m/lajur -> wajib >=100% MDD Modified Proctor + Proof Riding 8 Ton.",
+      "acuan_utama": "RFI_NEEDED",
+      "referensi_rks": "DOC-04 Psl 1.4 & 1.8 (Hal. 13-20, 36)",
+      "catatan_qc": "Konflik: Vibratory roller min. 10 ton (Psl 1.1) vs min. 5 ton (Psl 1.4); kerataan LFA A <=10 mm vs <=5 mm.",
+      "has_rfi_conflict": true,
+      "rfi_ids": [
+        "RFI-021_KWS"
+      ],
+      "tags": [
+        "lfa a",
+        "lfa b",
+        "agregat",
+        "los angeles",
+        "cbr 100",
+        "sand cone"
+      ]
+    },
+    {
+      "id": "KWS-003",
+      "divisi": "Kawasan",
+      "sub_divisi": "Jalan Lingkungan",
+      "pekerjaan": "Lapis Resap Pengikat (Prime Coat)",
+      "parameter": "Jenis Aspal, Suhu, Takaran Semprot, Curing, Tray Test & Penetrasi",
+      "standar_sni": "Spek Umum Bina Marga Divisi 6 Seksi 6.1, SNI 4798:2011",
+      "syarat_rks": "MC-70 (Pen 60/70 + kerosene, viskositas 70-140 cSt @60°C, suhu semprot 40-70°C) atau Emulsi CSS-1/1h (residu >=57%). Tiup debu Air Compressor 5-7 Bar -> fogging lembab (no genangan) -> semprot Asphalt Distributor 4-8 km/jam. Takaran 0,4-1,3 L/m2 (toleransi +-5% JMF). Wajib start/stop paper. Curing mutlak 24-48 jam (tutup total lalu lintas). Uji: Tray Test (min. 30x30 cm, >=3 titik/rangkaian harian) & penetrasi vertikal >=10 mm.",
+      "acuan_utama": "RKS",
+      "referensi_rks": "DOC-04 Psl 1.5 (Hal. 20-26)",
+      "catatan_qc": "Hanya boleh siang cerah (dilarang mendung/gerimis/hujan). Genangan aspal berlebih diserap pasir kering (blotter) lalu dibersihkan sebelum hotmix.",
+      "has_rfi_conflict": false,
+      "rfi_ids": [],
+      "tags": [
+        "prime coat",
+        "mc-70",
+        "css-1",
+        "tray test",
+        "penetrasi"
+      ]
+    },
+    {
+      "id": "KWS-004",
+      "divisi": "Kawasan",
+      "sub_divisi": "Jalan Lingkungan",
+      "pekerjaan": "Perkerasan Aspal Hotmix HRS-WC Tebal 50 mm",
+      "parameter": "Mutu Marshall, Kontrol Suhu, 3 Tahap Pemadatan & Core Drill",
+      "standar_sni": "MDP 2024, SNI 8473:2018 (HRS), SNI 06-2489-1991 (Marshall), AASHTO T230",
+      "syarat_rks": "Pen 60/70 Pertamina, batu pecah >=95% muka pecah ganda, Sand Equivalent >=50%, filler PC Tipe I (BJ >=3,10, tumpuk <=8 zak). VIM 4-6%, VFA >=68%, Stabilitas Marshall >=800 kg, Flow 3-6 mm, Immersion Index >=90%. Suhu: AMP aspal 150-165°C / agg 155-170°C; tiba di hopper 130-150°C (<130°C TOLAK); Breakdown Tandem 6-8t (125-140°C, 2 passes); Intermediate PTR 10-12t (100-125°C, 10-12 passes, <=5 km/j); Finishing Tandem statis (80-95°C, tuntas >80°C, 2 passes); Buka jalan <40°C. Tebal padat >=50 mm (+-3 mm), lebar tak boleh kurang (+10 mm), kerataan <=5 mm (mistar 3 m). Core Drill >=2 titik/50 m: rata-rata >=50 mm & kepadatan >=97% JMF.",
+      "acuan_utama": "RKS",
+      "referensi_rks": "DOC-04 Psl 1.6 & 1.8 (Hal. 26-37)",
+      "catatan_qc": "Bak truk semprot air sabun tipis (DILARANG solar/minyak tanah!), wajib terpal kanvas ganda. Sambungan harian potong tegak Asphalt Cutter + Tack Coat tebal. Hujan deras -> stop & tolak sisa di bak. Cacat mutu wajib kupas Cold Milling Machine.",
+      "has_rfi_conflict": false,
+      "rfi_ids": [],
+      "tags": [
+        "aspal",
+        "hotmix",
+        "hrs-wc",
+        "marshall",
+        "core drill",
+        "suhu aspal",
+        "ptr"
+      ]
+    },
+    {
+      "id": "KWS-005",
+      "divisi": "Kawasan",
+      "sub_divisi": "Drainase Kawasan",
+      "pekerjaan": "Saluran Beton Pracetak U-Ditch, Bak Kontrol & Cover",
+      "parameter": "Kalibrasi Alat, Slope, Pemasangan Hilir-Hulu, Mortar, Backfill & Toleransi",
+      "standar_sni": "SNI 6966:2003 (U-Ditch), Pd 03-2016-B, SNI 19-6724-2002",
+      "syarat_rks": "Kalibrasi TS/Waterpass KAN usia <=6 bln. TBM @50 m (pipa 2\" + kubus beton 30 cm). Slope invert level 0,5-1,0% konstan ke hilir (akurasi E <= +-8*sqrt(K) mm). Lebar galian = lebar luar + 60 cm; 5 cm terakhir manual; dewatering >=5 L/dtk; dasar parit stamper >=60 kg (Sand Cone >=95% Mod Proctor / CBR >=6%). Pasir alas lumpur <=5%, tebal padat >=10 cm. U-Ditch (40x40, 40x60, 60x80 cm) & Cover: fc' 30 MPa (K-350), BJTS 420B/550, stok <=3 lapis (cover <=5 lapis). Pasang HILIR ke HULU, sling >=3x berat di lifting hole, DILARANG ganjal batu/kayu. Celah sambungan <=15 mm, mortar 1:2 + waterproof (>=15 MPa), curing 3x24 jam. Backfill umur mortar >=3 hr, lapis <=15 cm SIMETRIS kanan-kiri (>=95% Std Proctor). Uji alir umur 7 hr. Bak kontrol K-300 (LC 5 cm K-125, selimut 3,5 cm, bongkar >=24 jam, curing 7 hr). Cover: mortar pad >=1 cm, flush +-5 mm.",
+      "acuan_utama": "RFI_NEEDED",
+      "referensi_rks": "DOC-04 Psl 2.1-2.6 (Hal. 39-61)",
+      "catatan_qc": "Konflik internal DOC-04: toleransi invert +-10 mm vs +-5 mm; kelurusan 15 mm vs 10 mm per 10 m; bak kontrol +-15 mm vs +-10 mm. Wajib foto 4 fase >=12 MP GPS & dokumen SKSHH kayu bouwplank.",
+      "has_rfi_conflict": true,
+      "rfi_ids": [
+        "RFI-022_DRN"
+      ],
+      "tags": [
+        "u-ditch",
+        "drainase",
+        "bak kontrol",
+        "cover",
+        "invert level",
+        "k-350",
+        "backfill"
+      ]
+    }
+  ],
+  "tables_reference": {
+    "concrete_exposure_classes": [
+      {
+        "kelas": "S0",
+        "kategori": "Sulfat",
+        "kondisi": "Tanah <0,10%; Air <150 ppm",
+        "wcm_max": null,
+        "fc_min_mpa": 17,
+        "syarat_khusus": "Tanpa batasan tipe semen"
+      },
+      {
+        "kelas": "S1",
+        "kategori": "Sulfat",
+        "kondisi": "Tanah 0,10-0,20%; Air 150-1.500 ppm / Air laut",
+        "wcm_max": 0.5,
+        "fc_min_mpa": 28,
+        "syarat_khusus": "Semen Tipe II / IP(MS) / IS(MS) / MS"
+      },
+      {
+        "kelas": "S2",
+        "kategori": "Sulfat",
+        "kondisi": "Tanah 0,20-2,00%; Air 1.500-10.000 ppm",
+        "wcm_max": 0.45,
+        "fc_min_mpa": 31,
+        "syarat_khusus": "Semen Tipe V / IP(HS) / HS; kalsium klorida DILARANG"
+      },
+      {
+        "kelas": "S3",
+        "kategori": "Sulfat",
+        "kondisi": "Tanah >2,00%; Air >10.000 ppm",
+        "wcm_max": 0.45,
+        "fc_min_mpa": 31,
+        "syarat_khusus": "Tipe V + pozzolan/slag; kalsium klorida DILARANG"
+      },
+      {
+        "kelas": "W0",
+        "kategori": "Kontak Air",
+        "kondisi": "Kering / permeabilitas rendah tidak disyaratkan",
+        "wcm_max": null,
+        "fc_min_mpa": 17,
+        "syarat_khusus": "Tidak ada"
+      },
+      {
+        "kelas": "W1",
+        "kategori": "Kontak Air",
+        "kondisi": "Kontak air & permeabilitas rendah disyaratkan",
+        "wcm_max": 0.5,
+        "fc_min_mpa": 28,
+        "syarat_khusus": "Tidak ada"
+      },
+      {
+        "kelas": "C0",
+        "kategori": "Korosi Tulangan",
+        "kondisi": "Kering / terlindung dari kelembaban",
+        "wcm_max": null,
+        "fc_min_mpa": 17,
+        "syarat_khusus": "Ion Cl- maks. 1,00% (non-prategang) / 0,06% (prategang)"
+      },
+      {
+        "kelas": "C1",
+        "kategori": "Korosi Tulangan",
+        "kondisi": "Lembab tanpa klorida eksternal",
+        "wcm_max": null,
+        "fc_min_mpa": 17,
+        "syarat_khusus": "Ion Cl- maks. 0,30% (non-prategang) / 0,06% (prategang)"
+      },
+      {
+        "kelas": "C2",
+        "kategori": "Korosi Tulangan",
+        "kondisi": "Lembab + klorida eksternal (air laut/payau/garam)",
+        "wcm_max": 0.4,
+        "fc_min_mpa": 35,
+        "syarat_khusus": "Ion Cl- maks. 0,15% (non-prategang) / 0,06% (prategang) + selimut khusus"
+      }
+    ],
+    "aggregate_gradation": {
+      "coarse_percent_passing_p10": [
+        {
+          "sieve_mm": 38.0,
+          "min_pct": 100,
+          "max_pct": 100
+        },
+        {
+          "sieve_mm": 25.0,
+          "min_pct": 95,
+          "max_pct": 100
+        },
+        {
+          "sieve_mm": 13.0,
+          "min_pct": 25,
+          "max_pct": 60
+        },
+        {
+          "sieve_mm": 5.0,
+          "min_pct": 0,
+          "max_pct": 10
+        },
+        {
+          "sieve_mm": 2.5,
+          "min_pct": 0,
+          "max_pct": 5
+        }
+      ],
+      "fine_percent_passing_p10": [
+        {
+          "sieve_mm": 10.0,
+          "min_pct": 100,
+          "max_pct": 100
+        },
+        {
+          "sieve_mm": 5.0,
+          "min_pct": 95,
+          "max_pct": 100
+        },
+        {
+          "sieve_mm": 2.5,
+          "min_pct": 80,
+          "max_pct": 100
+        },
+        {
+          "sieve_mm": 1.2,
+          "min_pct": 50,
+          "max_pct": 85
+        },
+        {
+          "sieve_mm": 0.6,
+          "min_pct": 25,
+          "max_pct": 60
+        },
+        {
+          "sieve_mm": 0.3,
+          "min_pct": 20,
+          "max_pct": 30
+        },
+        {
+          "sieve_mm": 0.15,
+          "min_pct": 2,
+          "max_pct": 10
+        }
+      ],
+      "fine_percent_retained_p36": [
+        {
+          "sieve_no": "No. 4",
+          "min_pct": 0,
+          "max_pct": 15
+        },
+        {
+          "sieve_no": "No. 8",
+          "min_pct": 6,
+          "max_pct": 15
+        },
+        {
+          "sieve_no": "No. 16",
+          "min_pct": 10,
+          "max_pct": 25
+        },
+        {
+          "sieve_no": "No. 30",
+          "min_pct": 10,
+          "max_pct": 30
+        },
+        {
+          "sieve_no": "No. 50",
+          "min_pct": 15,
+          "max_pct": 35
+        },
+        {
+          "sieve_no": "No. 100",
+          "min_pct": 12,
+          "max_pct": 20
+        },
+        {
+          "sieve_no": "PAN",
+          "min_pct": 3,
+          "max_pct": 7
+        }
+      ]
+    },
+    "formwork_stripping_times": [
+      {
+        "elemen": "Formwork vertikal (kolom, dinding, sisi samping balok besar)",
+        "bentang": "Semua",
+        "umur_minimum": "12 jam"
+      },
+      {
+        "elemen": "Penumpu Balok",
+        "bentang": "< 3 m",
+        "umur_minimum": "7 hari"
+      },
+      {
+        "elemen": "Penumpu Balok",
+        "bentang": "3 m - 6 m",
+        "umur_minimum": "14 hari"
+      },
+      {
+        "elemen": "Penumpu Balok",
+        "bentang": "> 6 m",
+        "umur_minimum": "21 hari"
+      },
+      {
+        "elemen": "Penumpu Pelat",
+        "bentang": "< 3 m",
+        "umur_minimum": "4 hari"
+      },
+      {
+        "elemen": "Penumpu Pelat",
+        "bentang": "3 m - 6 m",
+        "umur_minimum": "7 hari"
+      },
+      {
+        "elemen": "Penumpu Pelat",
+        "bentang": "> 6 m",
+        "umur_minimum": "10 hari"
+      },
+      {
+        "elemen": "Penumpu Balok & Pelat Kantilever",
+        "bentang": "< 3 m",
+        "umur_minimum": "17 hari"
+      },
+      {
+        "elemen": "Penumpu Balok & Pelat Kantilever",
+        "bentang": "> 3 m",
+        "umur_minimum": "21 hari"
+      },
+      {
+        "elemen": "Dasar Balok (Penumpu Ditinggal)",
+        "bentang": "< 3 m",
+        "umur_minimum": "4 hari"
+      },
+      {
+        "elemen": "Dasar Balok (Penumpu Ditinggal)",
+        "bentang": "3 m - 6 m",
+        "umur_minimum": "7 hari"
+      },
+      {
+        "elemen": "Dasar Balok (Penumpu Ditinggal)",
+        "bentang": "> 6 m",
+        "umur_minimum": "11 hari"
+      },
+      {
+        "elemen": "Dasar Pelat (Penumpu Ditinggal)",
+        "bentang": "< 3 m",
+        "umur_minimum": "3 hari"
+      },
+      {
+        "elemen": "Dasar Pelat (Penumpu Ditinggal)",
+        "bentang": "3 m - 6 m",
+        "umur_minimum": "4 hari"
+      },
+      {
+        "elemen": "Dasar Pelat (Penumpu Ditinggal)",
+        "bentang": "> 6 m",
+        "umur_minimum": "5 hari"
+      }
+    ],
+    "bolt_hsfg_specs": [
+      {
+        "diameter": "M16",
+        "tambahan_panjang_mm": 30,
+        "gaya_tarik_f10t_ton": 11.7,
+        "tambahan_lubang_mm": 1.0
+      },
+      {
+        "diameter": "M20",
+        "tambahan_panjang_mm": 35,
+        "gaya_tarik_f10t_ton": 18.2,
+        "tambahan_lubang_mm": 1.0,
+        "catatan": "Typo di RKS tertulis 118.2"
+      },
+      {
+        "diameter": "M22",
+        "tambahan_panjang_mm": 40,
+        "gaya_tarik_f10t_ton": 22.6,
+        "tambahan_lubang_mm": 1.5
+      },
+      {
+        "diameter": "M24",
+        "tambahan_panjang_mm": 45,
+        "gaya_tarik_f10t_ton": 26.2,
+        "tambahan_lubang_mm": 1.5
+      }
+    ],
+    "paving_pavement_structures": [
+      {
+        "kelas": "Traffic Tinggi (Jalan Utama/Arteri)",
+        "paving_cm": "8",
+        "abu_batu_cm": 4,
+        "split_sirtu_cm": 20,
+        "macadam_cm": 25
+      },
+      {
+        "kelas": "Traffic Sedang (Jalan Kolektor)",
+        "paving_cm": "8",
+        "abu_batu_cm": 4,
+        "split_sirtu_cm": 15,
+        "macadam_cm": 25
+      },
+      {
+        "kelas": "Traffic Rendah (Jalan Lingkungan)",
+        "paving_cm": "8 / 6",
+        "abu_batu_cm": 4,
+        "split_sirtu_cm": 10,
+        "macadam_cm": 25
+      },
+      {
+        "kelas": "Parkir / Plaza / Carport",
+        "paving_cm": "8 / 6",
+        "abu_batu_cm": 4,
+        "split_sirtu_cm": 15,
+        "macadam_cm": 0
+      },
+      {
+        "kelas": "Trotoar / Pedestrian (Non-Kendaraan)",
+        "paving_cm": "4",
+        "abu_batu_cm": 4,
+        "split_sirtu_cm": 0,
+        "macadam_cm": 0
+      }
+    ],
+    "painting_systems": [
+      {
+        "bidang": "Dinding / Plafond / Beton",
+        "lapisan": "1. Acrylic Wall Filler (25-150 um, 12j) -> 2. Alkali Resisting Primer (25-40 um, 24j) -> 3-4. Vinyl Acrylic Emulsion 2x (25-40 um/lapis, 12j)"
+      },
+      {
+        "bidang": "Metal (Non-SS, Arsitektur)",
+        "lapisan": "1. Quick Drying Metal Primer (50 um, 6j) -> 2. Undercoat (35 um, 6j) -> 3-4. Synthetic Premium Gloss 2x (30 um/lapis, 16j)"
+      },
+      {
+        "bidang": "Baja Struktur (Struktur vs OS)",
+        "lapisan": "RKS: Alkyd/Zinc Chromate 35 um + Finish 25 um (SIS St-3). OS: Zinc Phosphate Primer >=60 um (>=1 lapis)."
+      },
+      {
+        "bidang": "Pipa PVC Exposed",
+        "lapisan": "Synthetic Super/Premium Gloss 2 lapis kuas (30 um/lapis, jeda 16 jam)"
+      },
+      {
+        "bidang": "Kayu Melamic",
+        "lapisan": "Anti-rayap -> Wood Filler -> Woodstain >=3x -> Sanding Sealer (thinner 1:1) -> Melamic Finish 3x (jeda 12 jam)"
+      },
+      {
+        "bidang": "Epoxy Enamel Dinding",
+        "lapisan": "1 lapis dasar (50 um) -> 2 lapis akhir (100 um), jeda 6-24 jam"
+      }
+    ],
+    "sanitary_water_efficiency": [
+      {
+        "fixture": "Kloset Duduk / Difabel / Jongkok",
+        "bab_a_bgh": "<= 1,5 / 3 L/flush",
+        "bab_d_arsitektur": "< 6 L/flush",
+        "os_arsitektur": "< 4 L/flush"
+      },
+      {
+        "fixture": "Urinoir",
+        "bab_a_bgh": "<= 2 L/flush",
+        "bab_d_arsitektur": "< 4 L/flush",
+        "os_arsitektur": "-"
+      },
+      {
+        "fixture": "Wastafel / Kran Dinding / Janitor / Pantry",
+        "bab_a_bgh": "-",
+        "bab_d_arsitektur": "< 8 L/menit",
+        "os_arsitektur": "< 8-9 L/menit"
+      },
+      {
+        "fixture": "Kran Wudhu / Shower",
+        "bab_a_bgh": "-",
+        "bab_d_arsitektur": "< 8 (wudhu) / < 9 (shower) L/menit",
+        "os_arsitektur": "< 9 L/menit"
+      }
+    ],
+    "plumbing_pipe_supports": [
+      {
+        "diameter_mm": "<= 50",
+        "interval_mendatar_m": 0.6,
+        "interval_tegak_m": 0.9
+      },
+      {
+        "diameter_mm": "<= 80",
+        "interval_mendatar_m": 0.9,
+        "interval_tegak_m": 1.2
+      },
+      {
+        "diameter_mm": "<= 100",
+        "interval_mendatar_m": 1.2,
+        "interval_tegak_m": 1.5
+      },
+      {
+        "diameter_mm": "<= 150",
+        "interval_mendatar_m": 1.8,
+        "interval_tegak_m": 2.1
+      }
+    ],
+    "fire_pipe_supports": [
+      {
+        "diameter_mm": "<= 20",
+        "interval_mendatar_m": 1.8,
+        "interval_tegak_m": 2.0
+      },
+      {
+        "diameter_mm": "25 - 40",
+        "interval_mendatar_m": 2.0,
+        "interval_tegak_m": 3.0
+      },
+      {
+        "diameter_mm": "50 - 80",
+        "interval_mendatar_m": 3.0,
+        "interval_tegak_m": 4.0
+      },
+      {
+        "diameter_mm": "100 - 150",
+        "interval_mendatar_m": 4.0,
+        "interval_tegak_m": 4.0
+      },
+      {
+        "diameter_mm": ">= 200",
+        "interval_mendatar_m": 5.0,
+        "interval_tegak_m": 4.0
+      }
+    ],
+    "water_quality_permenkes_2_2023": [
+      {
+        "parameter": "Escherichia coli",
+        "batas": "0",
+        "satuan": "CFU/100ml"
+      },
+      {
+        "parameter": "Total Coliform",
+        "batas": "0",
+        "satuan": "CFU/100ml"
+      },
+      {
+        "parameter": "Suhu",
+        "batas": "Suhu udara +- 3",
+        "satuan": "°C"
+      },
+      {
+        "parameter": "TDS (Total Dissolved Solid)",
+        "batas": "< 300",
+        "satuan": "mg/L"
+      },
+      {
+        "parameter": "Kekeruhan",
+        "batas": "< 3",
+        "satuan": "NTU"
+      },
+      {
+        "parameter": "Warna",
+        "batas": "10",
+        "satuan": "TCU"
+      },
+      {
+        "parameter": "Bau",
+        "batas": "Tidak berbau",
+        "satuan": "-"
+      },
+      {
+        "parameter": "pH",
+        "batas": "6,5 - 8,5",
+        "satuan": "-"
+      },
+      {
+        "parameter": "Nitrat (NO3 terlarut)",
+        "batas": "20",
+        "satuan": "mg/L"
+      },
+      {
+        "parameter": "Nitrit (NO2 terlarut)",
+        "batas": "3",
+        "satuan": "mg/L"
+      },
+      {
+        "parameter": "Kromium Valensi 6 (Cr6+)",
+        "batas": "0,01",
+        "satuan": "mg/L"
+      },
+      {
+        "parameter": "Besi (Fe)",
+        "batas": "0,2",
+        "satuan": "mg/L"
+      },
+      {
+        "parameter": "Mangan (Mn)",
+        "batas": "0,1",
+        "satuan": "mg/L"
+      },
+      {
+        "parameter": "Sisa Klor (kontak 30 mnt)",
+        "batas": "0,2 - 0,5",
+        "satuan": "mg/L"
+      },
+      {
+        "parameter": "Arsen (As)",
+        "batas": "0,01",
+        "satuan": "mg/L"
+      },
+      {
+        "parameter": "Kadmium (Cd)",
+        "batas": "0,003",
+        "satuan": "mg/L"
+      },
+      {
+        "parameter": "Timbal (Pb)",
+        "batas": "0,01",
+        "satuan": "mg/L"
+      },
+      {
+        "parameter": "Fluorida (F)",
+        "batas": "1,5",
+        "satuan": "mg/L"
+      },
+      {
+        "parameter": "Aluminium (Al)",
+        "batas": "0,2",
+        "satuan": "mg/L"
+      }
+    ],
+    "hvac_bjls_ducting": [
+      {
+        "sisi_terpanjang_inch": "s/d 12\"",
+        "tebal_mm": 0.6,
+        "kelas_bjls": "BJLS 60-K",
+        "lapisan_seng_g_m2": 305
+      },
+      {
+        "sisi_terpanjang_inch": "13\" - 18\"",
+        "tebal_mm": 0.7,
+        "kelas_bjls": "BJLS 70-K",
+        "lapisan_seng_g_m2": 305
+      },
+      {
+        "sisi_terpanjang_inch": "19\" - 30\"",
+        "tebal_mm": 0.8,
+        "kelas_bjls": "BJLS 80-K",
+        "lapisan_seng_g_m2": 305
+      },
+      {
+        "sisi_terpanjang_inch": "31\" - 40\"",
+        "tebal_mm": 0.9,
+        "kelas_bjls": "BJLS 90-K",
+        "lapisan_seng_g_m2": 305
+      },
+      {
+        "sisi_terpanjang_inch": "> 40\"",
+        "tebal_mm": 1.0,
+        "kelas_bjls": "BJLS 100-K",
+        "lapisan_seng_g_m2": 305
+      }
+    ],
+    "hrswc_temperature_rolling_stages": [
+      {
+        "tahap": "Pencampuran AMP",
+        "suhu_c": "Aspal 150-165 / Agregat 155-170",
+        "alat": "AMP Komputerisasi",
+        "passes": "-"
+      },
+      {
+        "tahap": "Tiba di Hopper Finisher",
+        "suhu_c": "130 - 150 (<130 TOLAK)",
+        "alat": "Dump Truck Terpal Ganda",
+        "passes": "-"
+      },
+      {
+        "tahap": "Penghamparan",
+        "suhu_c": ">= 130",
+        "alat": "Asphalt Finisher (2-4 m/mnt)",
+        "passes": "Gembur 60-63 mm -> Padat 50 mm"
+      },
+      {
+        "tahap": "Breakdown Rolling (Awal)",
+        "suhu_c": "125 - 140",
+        "alat": "Tandem Roller 6-8 Ton",
+        "passes": "2 passes (1 statis, 2 vibra rendah)"
+      },
+      {
+        "tahap": "Intermediate Rolling (Utama)",
+        "suhu_c": "100 - 125",
+        "alat": "PTR 10-12 Ton (<=5 km/j)",
+        "passes": "10 - 12 passes"
+      },
+      {
+        "tahap": "Finishing Rolling (Akhir)",
+        "suhu_c": "80 - 95 (tuntas >80)",
+        "alat": "Tandem Roller Statis",
+        "passes": "2 passes"
+      },
+      {
+        "tahap": "Buka Lalu Lintas",
+        "suhu_c": "< 40 (alami)",
+        "alat": "Termometer Permukaan",
+        "passes": "Steril barikade sampai dingin"
+      }
+    ],
+    "mandatory_equipment_specs": [
+      {
+        "pekerjaan": "Galian Mekanis",
+        "peralatan": "Excavator long arm >=1,5 m3; Dump Truck >=8 m3"
+      },
+      {
+        "pekerjaan": "Beton Ready-Mix",
+        "peralatan": "Batching Plant >=50 m3/jam (akurasi <=0,5%); Concrete Pump >=20 bar; Gerobak >=50 L"
+      },
+      {
+        "pekerjaan": "Mobilisasi Besi",
+        "peralatan": "Tower Crane jib length >=30 m; Bar Cutter & Bar Bender"
+      },
+      {
+        "pekerjaan": "Erection Baja",
+        "peralatan": "Mobile Crane >=7 ton + mesin las"
+      },
+      {
+        "pekerjaan": "Bore Pile",
+        "peralatan": "Bore Pile Machine >=30 HP (auger untuk dia. <50 cm)"
+      },
+      {
+        "pekerjaan": "Tiang Pancang",
+        "peralatan": "Crawler Crane >=10 ton; Diesel Hammer 1-2 ton"
+      },
+      {
+        "pekerjaan": "Jalan Kawasan",
+        "peralatan": "Vibratory Roller >=10 ton; Motor Grader; Wheel Loader >=2,5 m3; Asphalt Finisher; Tandem 6-8 t; PTR 10-12 t; Air Compressor 5-7 Bar"
+      },
+      {
+        "pekerjaan": "Drainase Kawasan",
+        "peralatan": "Stamper Rammer >=60 kg; Pompa celup >=5 L/dtk; Mobile Crane/Takel (SILO & SIO); Total Station/Waterpass kalibrasi KAN <=6 bln"
+      }
+    ]
+  },
+  "outline_specifications": {
+    "struktur": [
+      {
+        "item": "Spun Pile Ø35 cm",
+        "spec": "fc' 52 MPa (K600), Mc 6,50 tm, Mb 9,75 tm, Allow Comp 117,60 t, L 6-14 m",
+        "merek": [
+          "WIKA Beton",
+          "Waskita Beton",
+          "Jaya Beton Indonesia"
+        ]
+      },
+      {
+        "item": "Beton Struktur & Lantai Kerja",
+        "spec": "fc' 25 MPa & B0 (Readymix/Carmix, takaran kg/m3)",
+        "merek": [
+          "Lokal"
+        ]
+      },
+      {
+        "item": "Baja Tulangan",
+        "spec": "BJTS 420 / 420B (D10-D32)",
+        "merek": [
+          "Krakatau Steel",
+          "Master Steel",
+          "Cakra Steel",
+          "Bhirawa",
+          "GRP",
+          "Hanil Jaya",
+          "Lautan Steel"
+        ]
+      },
+      {
+        "item": "Wire Mesh",
+        "spec": "Deformed U-50 (SNI 07-0663-1995)",
+        "merek": [
+          "Master Steel",
+          "Bhirawa",
+          "GRP",
+          "Union Metal",
+          "Lionmesh",
+          "Kencana"
+        ]
+      },
+      {
+        "item": "Metal Deck",
+        "spec": "fy>=550 MPa, HDG Z275, Embossed, ending pelat TCT 0,3 mm",
+        "merek": [
+          "GNET",
+          "Union Metal",
+          "BlueScope Lysaght",
+          "Fumira",
+          "Utomodeck",
+          "Alkadeck"
+        ]
+      },
+      {
+        "item": "Baja Profil & Pelat",
+        "spec": "BjP 400 / ST-37 / ASTM A36 / SS400 (fy>=245 MPa)",
+        "merek": [
+          "Krakatau Steel",
+          "GRP",
+          "Cigading Habeam",
+          "Lautan Steel",
+          "Garuda Yamato"
+        ]
+      },
+      {
+        "item": "Baja Pipa",
+        "spec": "STK400 (fy>=235 MPa)",
+        "merek": [
+          "SPINDO",
+          "KPI",
+          "ISTW",
+          "Bakrie Pipe",
+          "SEAPI",
+          "Raja Besi"
+        ]
+      },
+      {
+        "item": "Baja Ringan",
+        "spec": "G550 (fy>=550 MPa), HDG min. AZ100",
+        "merek": [
+          "GNET",
+          "Union Metal",
+          "BlueScope Lysaght",
+          "Aplus",
+          "Taso",
+          "CBM",
+          "BLKP",
+          "Kencana"
+        ]
+      },
+      {
+        "item": "Cat Anti Karat Baja",
+        "spec": "Zinc Phosphate, DFT primer >=60 mikron (>=1 lapis)",
+        "merek": [
+          "Jotun",
+          "Nippon Paint",
+          "Mowilex",
+          "Propan",
+          "Avian",
+          "Pacific Paint"
+        ]
+      },
+      {
+        "item": "Fireproofing Spray",
+        "spec": "Cementitious/Mortar tahan api TKA 2 jam (Rangka Atap Baja)",
+        "merek": [
+          "Ipi Sunijaya",
+          "Benteng Api Technic",
+          "Promat",
+          "Isolatek"
+        ]
+      }
+    ],
+    "arsitektur": [
+      {
+        "item": "Bata Ringan",
+        "spec": "60x20x10 cm",
+        "merek": [
+          "Powerblock",
+          "Grand Elephant",
+          "Citicon",
+          "Focon",
+          "Bricon",
+          "Blesscon"
+        ]
+      },
+      {
+        "item": "Mortar Instan",
+        "spec": "Thinbed 3mm, Plester 10-15mm, Screed 20-30mm, Perekat HT 2-10mm, Aci/Skimcoat 1,5-3mm",
+        "merek": [
+          "Mortar Utama",
+          "Drymix",
+          "SIG Mortar",
+          "Demix",
+          "AM",
+          "Aplus",
+          "Terraco"
+        ]
+      },
+      {
+        "item": "Homogeneous Tile",
+        "spec": "60x60 cm, plint 10 cm",
+        "merek": [
+          "Roman Granit",
+          "Sun Power",
+          "Infiniti",
+          "Arna",
+          "Garuda",
+          "Essenza",
+          "Valentino Gress"
+        ]
+      },
+      {
+        "item": "Fasad MCM & FCM",
+        "spec": "MCM 3 mm; FCM Non-Asbestos 9 mm (200x50 mm, nat 5x3 mm)",
+        "merek": [
+          "Flexiwall",
+          "Clayxible",
+          "Phomi MCM",
+          "GRC Board",
+          "Conwood",
+          "Shera"
+        ]
+      },
+      {
+        "item": "ACP",
+        "spec": "4 mm (skin 0,5 + 0,5 mm)",
+        "merek": [
+          "Marks",
+          "Alucomp",
+          "Goodsense",
+          "Maco",
+          "Alucopan",
+          "Alcotaff"
+        ]
+      },
+      {
+        "item": "Kusen Aluminium & WPC",
+        "spec": "Alu 4\" 1,12-1,35 mm PC >=50 um; WPC >=40 mm",
+        "merek": [
+          "Alexindo",
+          "YKK AP",
+          "ATA",
+          "Inkalum",
+          "Splus",
+          "Duma",
+          "Mega Komposit"
+        ]
+      },
+      {
+        "item": "Pintu Tahan Api & Shaft",
+        "spec": "Fire Door TKA 2 jam (PUPR/Damkar DKI), kusen 150x70x2 mm",
+        "merek": [
+          "Marks",
+          "Hörmann",
+          "Lion Metal",
+          "Kuppe",
+          "Trado",
+          "Alba"
+        ]
+      },
+      {
+        "item": "Door Hardware",
+        "spec": "SUS 304 (Nickel 8%, embossed)",
+        "merek": [
+          "Dekkson",
+          "Marks",
+          "Bostinco",
+          "Paloma",
+          "Kenari Jaya"
+        ]
+      },
+      {
+        "item": "Cat Dinding/Besi/Sport",
+        "spec": "AEP Int/Eks, Marka, Minyak, Tekstur, Sport Flooring",
+        "merek": [
+          "Jotun",
+          "Dulux",
+          "Nippon",
+          "Mowilex",
+          "Propan",
+          "Avian",
+          "Lenkote"
+        ]
+      },
+      {
+        "item": "Waterproofing & Firestop",
+        "spec": "PU Modified, Polyurea Food-Grade, Pure Silicon; Firestop Mortar >=63mm, Foam >=127mm",
+        "merek": [
+          "GCP",
+          "Fosroc",
+          "Sika",
+          "Ultrachem",
+          "Hilti",
+          "STI Systems",
+          "Lockwell"
+        ]
+      },
+      {
+        "item": "Sanitary & Cubical",
+        "spec": "Kloset <4 L/flush, Kran <8-9 L/mnt, Cermin 6 mm, Phenolic 12 mm",
+        "merek": [
+          "Toto",
+          "American Standard",
+          "Kohler",
+          "Roca",
+          "Wasser",
+          "Kenari Jaya",
+          "Taco"
+        ]
+      },
+      {
+        "item": "Plafon, Atap & Talang",
+        "spec": "UPVC 8 mm; Bitumen 3 mm; UPVC 2,5/10 mm; Talang Galvalum >=0,5 mm",
+        "merek": [
+          "Alderon",
+          "Shunda",
+          "Onduvilla",
+          "Rooftop",
+          "Sakti Truss",
+          "Rucika"
+        ]
+      }
+    ],
+    "mep": [
+      {
+        "item": "Pompa Air Bersih & Limbah",
+        "spec": "VMS IE3 / Booster IE5 / Submersible Grinder + ADC",
+        "merek": [
+          "Grundfos",
+          "Wilo",
+          "Vansan/Turbosan",
+          "Tevin",
+          "Juvante",
+          "Xylem"
+        ]
+      },
+      {
+        "item": "Pipa Plambing & IPAL",
+        "spec": "PPR PN10/16/25, HDPE, PVC AW/D, PP Acoustic; IPAL Bio Media",
+        "merek": [
+          "Trilliun",
+          "Vinilon",
+          "Westpex",
+          "Rucika",
+          "Pralon",
+          "Rehau",
+          "Global",
+          "Bioasahi"
+        ]
+      },
+      {
+        "item": "Proteksi Kebakaran",
+        "spec": "Horizontal Split Case UL/FM, BS Sch 40, HDPE PN20, IG-541, Sprinkler 68/93°C",
+        "merek": [
+          "Fairbank",
+          "Wilo",
+          "Tornatech",
+          "Viking",
+          "Victaulic",
+          "Protector",
+          "Servvo",
+          "KS",
+          "Spindo"
+        ]
+      },
+      {
+        "item": "Tata Udara & Dumbwaiter",
+        "spec": "AC Single System, BJLS/PU, Copper ASTM B280; Dumbwaiter 300 kg",
+        "merek": [
+          "Daikin",
+          "Midea",
+          "LG",
+          "Panasonic",
+          "Kruger",
+          "Insuflex",
+          "Armaflex",
+          "Tamiang",
+          "Hyundai"
+        ]
+      },
+      {
+        "item": "MV Cubicle, Trafo & Genset",
+        "spec": "VCB 16 kA, Trafo Ester Dyn5 Class B, Genset 1500 rpm",
+        "merek": [
+          "TEA",
+          "ABB",
+          "Schneider",
+          "Siemens",
+          "B&D",
+          "Sintra",
+          "Weltraf",
+          "Hartech",
+          "Cummins",
+          "Perkins"
+        ]
+      },
+      {
+        "item": "Panel TR, Kabel & Lampu",
+        "spec": "Busbar 99,99% Tin, AFDD+RCBO, FRC 950°C, LED + PJU Solar",
+        "merek": [
+          "Duta Listrik",
+          "Trias",
+          "Simetri",
+          "Jembo",
+          "Supreme",
+          "Extrana",
+          "Opple",
+          "Artolite",
+          "Philips",
+          "Broco"
+        ]
+      },
+      {
+        "item": "Petir, Fire Alarm & Tata Suara",
+        "spec": "Splitzen SNI IEC 62561; FA Semi-Addressable; PA + Masjid",
+        "merek": [
+          "Furse",
+          "OBO",
+          "Erico",
+          "Navikom",
+          "Bosch",
+          "Fike",
+          "TOA",
+          "Honeywell"
+        ]
+      },
+      {
+        "item": "GPON, Wi-Fi 6 & CCTV",
+        "spec": "OS2 OLT/ONU, Firewall 10 Gbps, Wi-Fi 6, Cam 8MP IP67/IK10, PC i5/RTX 8GB",
+        "merek": [
+          "Huawei",
+          "Nokia",
+          "Dasan",
+          "LS",
+          "Furukawa",
+          "Hikvision",
+          "Onesia",
+          "TOA",
+          "Dell",
+          "HP"
+        ]
+      }
+    ]
+  },
+  "sni_calculators_constants": {
+    "concrete_k_to_fc_conversion": {
+      "formula_note": "Konversi umum SNI/PBI (kubus 15x15 cm ke silinder 15x30 cm): fc' (MPa) = K (kg/cm2) * 0.083 (faktor 0.83 * 0.0981 ≈ 0.083; RKS Arsitektur memakai K-225 = 18,68 MPa -> faktor 0.08302)",
+      "table": [
+        {
+          "mutu_k": "B0",
+          "fc_mpa": 7.4,
+          "penggunaan_sr_ntt": "Lantai kerja"
+        },
+        {
+          "mutu_k": "K-125",
+          "fc_mpa": 10.0,
+          "penggunaan_sr_ntt": "Lantai kerja bak kontrol drainase (DOC-04)"
+        },
+        {
+          "mutu_k": "K-175",
+          "fc_mpa": 14.5,
+          "penggunaan_sr_ntt": "Beton non-struktural ringan"
+        },
+        {
+          "mutu_k": "K-225",
+          "fc_mpa": 18.68,
+          "penggunaan_sr_ntt": "Kolom praktis, lintel, concrete topping, umpak pagar (19,3 MPa di Psl 30)"
+        },
+        {
+          "mutu_k": "K-250",
+          "fc_mpa": 20.75,
+          "penggunaan_sr_ntt": "Struktur ringan"
+        },
+        {
+          "mutu_k": "K-300",
+          "fc_mpa": 25.0,
+          "penggunaan_sr_ntt": "Struktur utama gedung, bore pile, pagar precast, bak kontrol"
+        },
+        {
+          "mutu_k": "K-350",
+          "fc_mpa": 30.0,
+          "penggunaan_sr_ntt": "U-Ditch & Cover U-Ditch pracetak (DOC-04)"
+        },
+        {
+          "mutu_k": "K-400",
+          "fc_mpa": 33.2,
+          "penggunaan_sr_ntt": "Paving block / pracetak"
+        },
+        {
+          "mutu_k": "K-500",
+          "fc_mpa": 42.0,
+          "penggunaan_sr_ntt": "Tiang pancang pracetak minimum"
+        },
+        {
+          "mutu_k": "K-600",
+          "fc_mpa": 52.0,
+          "penggunaan_sr_ntt": "Spun pile Ø35 cm (OS Struktur)"
+        }
+      ]
+    },
+    "rebar_unit_weights_sni_2052": {
+      "formula_kg_per_m": "0.006165 * d * d (dengan berat jenis baja 7.850 kg/m3)",
+      "standard_bar_length_m": 12.0,
+      "diameters": [
+        {
+          "kode": "P6",
+          "d_mm": 6,
+          "kg_per_m": 0.222,
+          "kg_per_12m": 2.66,
+          "area_mm2": 28.27
+        },
+        {
+          "kode": "P8 / D8",
+          "d_mm": 8,
+          "kg_per_m": 0.395,
+          "kg_per_12m": 4.74,
+          "area_mm2": 50.27
+        },
+        {
+          "kode": "D10",
+          "d_mm": 10,
+          "kg_per_m": 0.617,
+          "kg_per_12m": 7.4,
+          "area_mm2": 78.54
+        },
+        {
+          "kode": "D12",
+          "d_mm": 12,
+          "kg_per_m": 0.888,
+          "kg_per_12m": 10.66,
+          "area_mm2": 113.1
+        },
+        {
+          "kode": "D13",
+          "d_mm": 13,
+          "kg_per_m": 1.042,
+          "kg_per_12m": 12.5,
+          "area_mm2": 132.73
+        },
+        {
+          "kode": "D16",
+          "d_mm": 16,
+          "kg_per_m": 1.578,
+          "kg_per_12m": 18.94,
+          "area_mm2": 201.06
+        },
+        {
+          "kode": "D19",
+          "d_mm": 19,
+          "kg_per_m": 2.226,
+          "kg_per_12m": 26.71,
+          "area_mm2": 283.53
+        },
+        {
+          "kode": "D22",
+          "d_mm": 22,
+          "kg_per_m": 2.984,
+          "kg_per_12m": 35.81,
+          "area_mm2": 380.13
+        },
+        {
+          "kode": "D25",
+          "d_mm": 25,
+          "kg_per_m": 3.853,
+          "kg_per_12m": 46.24,
+          "area_mm2": 490.87
+        },
+        {
+          "kode": "D29",
+          "d_mm": 29,
+          "kg_per_m": 5.185,
+          "kg_per_12m": 62.22,
+          "area_mm2": 660.52
+        },
+        {
+          "kode": "D32",
+          "d_mm": 32,
+          "kg_per_m": 6.313,
+          "kg_per_12m": 75.76,
+          "area_mm2": 804.25
+        }
+      ]
+    },
+    "material_coverages_from_rks": [
+      {
+        "item": "Thinbed Perekat Bata Ringan (40 kg, t=3 mm)",
+        "daya_sebar": "11-13 m2 (t=10 cm) / 14-16 m2 (t=7,5 cm)",
+        "air_liter": "8-9"
+      },
+      {
+        "item": "Plester Semen Instan (50 kg, t=10 mm)",
+        "daya_sebar": "2,5 m2 (bata ringan) / 2,2 m2 (bata merah)",
+        "air_liter": "9-10"
+      },
+      {
+        "item": "Tile Adhesive Instan (t=3 mm)",
+        "daya_sebar": "7-8 m2 (40 kg) / 4-5 m2 (25 kg)",
+        "air_liter": "9-10 (40 kg) / 5-6 (25 kg)"
+      },
+      {
+        "item": "Floor Hardener",
+        "daya_sebar": "4,5-5 kg/m2 (medium) / 5-7 kg/m2 (heavy)",
+        "air_liter": "-"
+      },
+      {
+        "item": "Epoxy Lantai (20 kg set)",
+        "daya_sebar": "~80 m2/set/lapis (3-5 m2/liter)",
+        "air_liter": "-"
+      },
+      {
+        "item": "Abu Batu Paving (t=5 cm)",
+        "daya_sebar": "~5 m3 per 70-80 m2 paving",
+        "air_liter": "-"
+      },
+      {
+        "item": "Prime Coat LFA A",
+        "daya_sebar": "0,4 - 1,3 liter/m2",
+        "air_liter": "-"
+      },
+      {
+        "item": "Aspal Hotmix HRS-WC (t=50 mm)",
+        "daya_sebar": "BJ 2,2-2,3 ton/m3 (~0,110-0,115 ton/m2)",
+        "air_liter": "-"
+      }
+    ]
+  },
+  "rfi_conflicts": [
+    {
+      "id": "RFI-001",
+      "divisi": "Struktur",
+      "severity": "HIGH",
+      "topik": "Nilai Slump Beton",
+      "konflik_a": "DOC-01 Psl 2.2.1.3: umum 12+-2 cm; integral WP maks. 180+-20 mm",
+      "konflik_b": "DOC-01 Psl 2.2.3.8: kolom/dinding 160 mm; balok/pelat/pile cap 120 mm; integral WP 80 mm",
+      "rekomendasi_qc": "Tetapkan rentang slump per elemen & tipe pompa di JMF yang disetujui MK/Perencana."
+    },
+    {
+      "id": "RFI-002",
+      "divisi": "Struktur",
+      "severity": "HIGH",
+      "topik": "Kadar Semen Minimum Beton fc' 25 MPa",
+      "konflik_a": "DOC-01 Psl 2.2.3.6: min. 320 kg/m3",
+      "konflik_b": "DOC-01 Psl 2.5.11.3: min. 390 kg/m3",
+      "rekomendasi_qc": "Konfirmasi apakah 390 kg/m3 mengikat sebagai total cementitious (semen + fly ash) pada JMF."
+    },
+    {
+      "id": "RFI-003",
+      "divisi": "Struktur",
+      "severity": "HIGH",
+      "topik": "Suhu Maksimum & Waktu Kirim Ready-Mix",
+      "konflik_a": "DOC-01 Psl 2.2.1.3: suhu <=38°C; waktu <=90 mnt (60 mnt jika >35°C)",
+      "konflik_b": "DOC-01 Psl 2.6.2 & 2.6.7: suhu <=32°C; waktu <=1 jam (4 jam dgn retarder)",
+      "rekomendasi_qc": "Untuk cuaca panas NTT, sepakati batas suhu realistis (32°C vs 35-38°C) dan izin penggunaan retarder/es."
+    },
+    {
+      "id": "RFI-004",
+      "divisi": "Struktur",
+      "severity": "MEDIUM",
+      "topik": "Frekuensi Uji Tarik & Lengkung Besi Beton",
+      "konflik_a": "Psl 2.2.2: 3 sampel / truk atau 30 ton",
+      "konflik_b": "Psl 2.4.5: 2 sampel / 25 ton / dia; Psl 7.2.3 (Bore Pile): tiap 20 ton",
+      "rekomendasi_qc": "Tetapkan 1 frekuensi baku pada ITP proyek agar tidak terjadi sengketa biaya uji lab."
+    },
+    {
+      "id": "RFI-005",
+      "divisi": "Struktur",
+      "severity": "LOW",
+      "topik": "Batas Pengajuan Izin Pengecoran",
+      "konflik_a": "DOC-01 Psl 2.2.1.3: 24 jam sebelumnya",
+      "konflik_b": "DOC-01 Psl 2.6.3.3: 48 jam sebelumnya",
+      "rekomendasi_qc": "Sepakati dalam PCM (misal 24 jam kerja sebelum cor)."
+    },
+    {
+      "id": "RFI-006",
+      "divisi": "Struktur",
+      "severity": "MEDIUM",
+      "topik": "Rentang Kadar Air Pemadatan Tanah (OMC)",
+      "konflik_a": "DOC-01 Bab B Psl 2.9.5: tidak lebih dari +2% OMC",
+      "konflik_b": "DOC-01 Bab C Psl 1.4.5.8: -3% s/d +1% OMC (Kawasan: +-2% OMC)",
+      "rekomendasi_qc": "Gunakan -3% s/d +1% OMC untuk bangunan atau +-2% OMC untuk jalan sesuai kesepakatan lab."
+    },
+    {
+      "id": "RFI-007",
+      "divisi": "Struktur",
+      "severity": "HIGH",
+      "topik": "Toleransi Lokasi Bore Pile di COL",
+      "konflik_a": "DOC-01 Psl 7.4.10 baris 1: maks. 5 cm pada COL",
+      "konflik_b": "DOC-01 Psl 7.4.10 baris 2: maks. 1 cm (tidak realistis secara teknis)",
+      "rekomendasi_qc": "RFI konfirmasi memakai 5 cm (atau 7,5 cm sesuai SNI 8460:2017)."
+    },
+    {
+      "id": "RFI-008",
+      "divisi": "Struktur",
+      "severity": "LOW",
+      "topik": "Typo Angka Teknis Struktur",
+      "konflik_a": "FM pasir '2-32' (Hal. 36); cut control joint '14 tebal' (Hal. 46); gaya tarik M20 '118.2' (Hal. 74)",
+      "konflik_b": "Nilai teknis benar: FM 2,0-3,2; cut 1/4 tebal pelat; gaya tarik M20 = 18,2 ton",
+      "rekomendasi_qc": "Catat koreksi redaksional pada Berita Acara PCM/RFI."
+    },
+    {
+      "id": "RFI-009",
+      "divisi": "Arsitektur",
+      "severity": "LOW",
+      "topik": "Diameter Kawat Bendrat Non-Struktural",
+      "konflik_a": "DOC-02 Psl 1.4.5.6: diameter >=4 mm (typo)",
+      "konflik_b": "DOC-02 Psl 2.3.3.3: diameter >=1,25 mm",
+      "rekomendasi_qc": "Gunakan kawat bendrat standar >=1,25 mm."
+    },
+    {
+      "id": "RFI-010",
+      "divisi": "Arsitektur",
+      "severity": "MEDIUM",
+      "topik": "Standar Hemat Air Sanitair (3 Versi)",
+      "konflik_a": "DOC-01 Bab A Psl 8.8: kloset 1,5/3 L, urinoir 2 L",
+      "konflik_b": "DOC-02 Psl 24.3.3: kloset <6 L, urinoir <4 L; DOC-05 OS Ars: kloset <4 L",
+      "rekomendasi_qc": "Konfirmasi ke Perencana apakah acuan BGH (<4 L atau 1,5/3 L) yang dipakai untuk pengadaan sanitair."
+    },
+    {
+      "id": "RFI-011",
+      "divisi": "Arsitektur",
+      "severity": "MEDIUM",
+      "topik": "Tebal & Perendaman Homogeneous Tile (HT)",
+      "konflik_a": "DOC-02 Psl 4: tebal >=8 mm, wajib direndam jenuh (Psl 4.3.9)",
+      "konflik_b": "DOC-02 Psl 9: tebal >=9 mm, perekat mortar instan (HT serap air <0,5% tidak direkomendasikan direndam)",
+      "rekomendasi_qc": "Ikuti rekomendasi pabrikan mortar instan (tanpa rendam HT, cukup lap punggung tile)."
+    },
+    {
+      "id": "RFI-012",
+      "divisi": "Arsitektur",
+      "severity": "MEDIUM",
+      "topik": "Asal Pabrik & Merek Tunggal ACP",
+      "konflik_a": "DOC-02 Psl 8.4.3 & Hal. 34: wajib 'pabrik di Eropa' dan tertulis merek 'larson'",
+      "konflik_b": "DOC-01 Bab A & DOC-05 OS Ars: wajib prioritas TKDN & koridor merek lokal/setara",
+      "rekomendasi_qc": "Gunakan koridor merek OS Arsitektur yang ber-TKDN dan spesifikasi 4 mm PVDF."
+    },
+    {
+      "id": "RFI-013",
+      "divisi": "Arsitektur",
+      "severity": "LOW",
+      "topik": "Grade Stainless Steel Railing",
+      "konflik_a": "DOC-02 Psl 5.2.2: tertulis SS-306 (tidak lazim)",
+      "konflik_b": "Standar industri & OS: SUS 304 (umum) atau SUS 316 (pesisir garam tinggi)",
+      "rekomendasi_qc": "Konfirmasi SUS 304 (atau SUS 316 untuk eksterior pesisir NTT)."
+    },
+    {
+      "id": "RFI-014",
+      "divisi": "Arsitektur",
+      "severity": "LOW",
+      "topik": "Typo Satuan & Standar di RKS Arsitektur",
+      "konflik_a": "Epoxy '225 liter/cm2' (Hal. 43); Kusen '100 kg/cm2' (Hal. 76); Cat '3 5 mikron' (Hal. 93); Abu batu '5 mm' (Hal. 55); 'SNI 1740:2028' (Hal. 111)",
+      "konflik_b": "Nilai benar: 225 kg/cm2; 100 kg/m2; 35 mikron; 5 cm; SNI 1740:2008",
+      "rekomendasi_qc": "Gunakan nilai teknis yang benar pada aplikasi QC."
+    },
+    {
+      "id": "RFI-016",
+      "divisi": "Arsitektur",
+      "severity": "MEDIUM",
+      "topik": "Tinggi Waterproofing Dinding Toilet",
+      "konflik_a": "DOC-01 Psl 2.2.4.1.e: tinggi min. 30 cm",
+      "konflik_b": "DOC-02 Psl 13.4.2.3.a: tinggi 20 cm (umum) & 200 cm (area shower)",
+      "rekomendasi_qc": "Ambil syarat lebih aman: min. 30 cm toilet umum & 200 cm dinding area shower."
+    },
+    {
+      "id": "RFI-017",
+      "divisi": "Arsitektur",
+      "severity": "MEDIUM",
+      "topik": "Dosis Membran Cair Area Basah",
+      "konflik_a": "DOC-02 Psl 13.4.2.3.a: 8 m2/liter (kering 2 jam)",
+      "konflik_b": "DOC-02 Psl 13.4.2.3.c: 2x coating @ 0,6 liter/m2 (kering 4 jam)",
+      "rekomendasi_qc": "Verifikasi TDS produk terpilih (8 m2/L lazimnya hanya untuk primer, 2x0,6 L/m2 untuk lapisan utama)."
+    },
+    {
+      "id": "RFI-018",
+      "divisi": "MEP",
+      "severity": "HIGH",
+      "topik": "Artefak Copy-Paste Proyek Rumah Sakit di RKS MEP",
+      "konflik_a": "Menyebut Permenkes RS, Listrik Medik (Modul Isyarat), Air Panas Ruang OK/IRNA/Scrub Up, atap Lantai 7, Limbah B3 Fasyankes",
+      "konflik_b": "Proyek aktual adalah Sekolah Rakyat (Gedung Pendidikan, Asrama, GSG)",
+      "rekomendasi_qc": "Buat BA Klarifikasi bahwa item spesifik RS tidak berlaku kecuali tercantum di DED & BoQ SR NTT."
+    },
+    {
+      "id": "RFI-019",
+      "divisi": "Persiapan",
+      "severity": "HIGH",
+      "topik": "Konflik Hierarki Dokumen Kontrak (4 Versi)",
+      "konflik_a": "DOC-01 & DOC-03 Bab 10 & DOC-05 Harga Satuan: RKS/OS di atas Gambar; DOC-05 Lumsum: setara (mutu tertinggi)",
+      "konflik_b": "DOC-04 Kawasan Psl 1.8 & 2.6: Gambar Kerja mengalahkan RKS",
+      "rekomendasi_qc": "Rujuk langsung pada klausul hierarki di Surat Perjanjian Kontrak / SSKK yang ditandatangani."
+    },
+    {
+      "id": "RFI-020",
+      "divisi": "Struktur",
+      "severity": "MEDIUM",
+      "topik": "Toleransi Penampang Beton Struktur (DOC-01 vs DOC-04)",
+      "konflik_a": "DOC-01 Psl 2.3.12: -6 mm / +12 mm",
+      "konflik_b": "DOC-04 Psl 1.8.B.2.a: +-5 mm",
+      "rekomendasi_qc": "Konfirmasi acuan toleransi bekisting gedung agar tidak terjadi penolakan minor."
+    },
+    {
+      "id": "RFI-021",
+      "divisi": "MEP",
+      "severity": "HIGH",
+      "topik": "Grounding Listrik & Petir: Di-Loop vs Terpisah",
+      "konflik_a": "DOC-03 Bab 2 Psl 2.4.6.5: Arus kuat, arus lemah & petir di-loop (TN-C)",
+      "konflik_b": "DOC-03 Bab 3 Psl 3.1.12.n: sumur grounding petir dibuat TERPISAH dari listrik/elektronik",
+      "rekomendasi_qc": "Wajib RFI ke Perencana Elektrikal (secara SNI/IEC 62305 sistem equipotential bonding boleh diikat lewat SPD/equipotential bar di titik bawah)."
+    },
+    {
+      "id": "RFI-021_KWS",
+      "divisi": "Kawasan",
+      "severity": "MEDIUM",
+      "topik": "Kerataan LFA A & Bobot Roller (Internal DOC-04)",
+      "konflik_a": "Psl 1.4: kerataan LFA A <=10 mm (mistar 3 m), Vibratory Roller >=5 ton",
+      "konflik_b": "Psl 1.8: kerataan LFA A <=5 mm; Psl 1.1: Vibratory Roller >=10 ton",
+      "rekomendasi_qc": "Gunakan Vibratory Roller >=10 ton dan targetkan kerataan <=5 mm agar lolos kedua pasal."
+    },
+    {
+      "id": "RFI-022",
+      "divisi": "Struktur",
+      "severity": "MEDIUM",
+      "topik": "Baut HSFG, Cat Baja & CBR Timbunan (DOC-01 vs DOC-05 OS)",
+      "konflik_a": "DOC-01: Baut F10T, Cat Alkyd 35 um, CBR timbunan >=4%",
+      "konflik_b": "DOC-05 OS Str: Baut F8T, Cat Zinc Phosphate >=60 um, CBR timbunan >=6%",
+      "rekomendasi_qc": "OS Struktur adalah ringkasan desain terbaru; konfirmasi untuk memakai Zinc Phosphate 60 um & CBR >=6%."
+    },
+    {
+      "id": "RFI-022_DRN",
+      "divisi": "Kawasan",
+      "severity": "LOW",
+      "topik": "Toleransi Drainase U-Ditch & Bak Kontrol (Internal DOC-04)",
+      "konflik_a": "Psl 2.3 & 2.4: invert +-10 mm, lurus 15 mm/10 m, bak kontrol +-15 mm",
+      "konflik_b": "Psl 2.6: invert +-5 mm, lurus 10 mm/10 m, bak kontrol +-10 mm",
+      "rekomendasi_qc": "Terapkan angka Psl 2.6 yang lebih ketat saat kontrol surveyor."
+    },
+    {
+      "id": "RFI-022_PETIR",
+      "divisi": "MEP",
+      "severity": "HIGH",
+      "topik": "Konflik Internal Sistem Proteksi Petir (Bab 3 vs OS)",
+      "konflik_a": "Bab 3 mencampur Faraday Konvensional vs ESE (radius 100 m), tinggi tiang 0,5/1/2 m, tahanan <1 vs <2 Ohm",
+      "konflik_b": "DOC-05 OS MEP: Konvensional Splitzen (SNI IEC 62561), Cadweld, <2 Ohm",
+      "rekomendasi_qc": "Ikuti gambar desain & OS (Konvensional Splitzen SNI IEC 62561) setelah konfirmasi RFI."
+    },
+    {
+      "id": "RFI-023",
+      "divisi": "Arsitektur",
+      "severity": "MEDIUM",
+      "topik": "Perbedaan DOC-02 vs DOC-05 OS Arsitektur",
+      "konflik_a": "DOC-02: KP eksterior/8 m2, talang PVC S-16, firestop mortar 90-100 mm",
+      "konflik_b": "DOC-05 OS: KP eksterior/9 m2, talang PVC tipe D 4\", firestop mortar >=63 mm",
+      "rekomendasi_qc": "Konfirmasi penyesuaian spesifikasi material dengan BoQ dan Perencana."
+    },
+    {
+      "id": "RFI-023_GENSET",
+      "divisi": "MEP",
+      "severity": "HIGH",
+      "topik": "Anomali Konsumsi Solar & Timing AMF Genset 300 kVA",
+      "konflik_a": "Bab 4: konsumsi solar 75% load = 247 L/jam (tidak realistis untuk 300 kVA!), auto start 10-15 dtk, cooling down 15 mnt + 5 mnt",
+      "konflik_b": "Bab 2: auto start 1-2 dtk, tunda mati >=5 mnt. Normal BBM 300 kVA ~45-55 L/jam",
+      "rekomendasi_qc": "Koreksi spesifikasi konsumsi BBM sesuai datasheet pabrikan 300 kVA Prime."
+    },
+    {
+      "id": "RFI-024",
+      "divisi": "MEP",
+      "severity": "LOW",
+      "topik": "Tinggi Stop Kontak & Kedalaman Kabel Tanah (Internal Bab 2)",
+      "konflik_a": "Hal. 45: stop kontak 300 mm; Hal. 47: seberang jalan >50 cm (selubung 2,5x)",
+      "konflik_b": "Hal. 49: stop kontak 400 mm; Hal. 48: seberang jalan >80 cm (typo selubung 1/2x)",
+      "rekomendasi_qc": "Gunakan kedalaman >80 cm + selubung 2,5x penampang; konfirmasi tinggi stop kontak sesuai gambar DED Arsitektur."
+    },
+    {
+      "id": "RFI-025",
+      "divisi": "MEP",
+      "severity": "MEDIUM",
+      "topik": "Masa Pemeliharaan & Rangkap Shop Drawing MEP",
+      "konflik_a": "Bab 1: pemeliharaan 180 hari kalender, Shop Drawing 5 set",
+      "konflik_b": "Bab 2, 5, 7, 8: pemeliharaan 1 tahun, Shop Drawing 3 set",
+      "rekomendasi_qc": "Ikuti durasi Masa Pemeliharaan resmi pada Kontrak/SSKK."
+    },
+    {
+      "id": "RFI-026",
+      "divisi": "MEP",
+      "severity": "HIGH",
+      "topik": "Perubahan Besar Sistem Fire Fighting (DOC-03 Bab 11 vs OS MEP)",
+      "konflik_a": "RKS: End Suction, tank GRP, pipa luar BS Sch 40, sprinkler 57°C, Siamese 2-way, IHB 1250x750x180, APAR 3 kg ABC",
+      "konflik_b": "OS MEP: Horizontal Split Case, tank SS, pipa luar HDPE PN-20, sprinkler 68/93°C, Siamese 4-way, IHB 1600x750x200, APAR 15 kg/CO2",
+      "rekomendasi_qc": "Wajib RFI & sinkronisasi dengan BoQ/DED sebelum pengadaan unit utama Fire Fighting."
+    },
+    {
+      "id": "RFI-027",
+      "divisi": "MEP",
+      "severity": "MEDIUM",
+      "topik": "Material Roof Drain (Arsitektur vs MEP)",
+      "konflik_a": "DOC-02 Psl 18: Aluminium Cor",
+      "konflik_b": "DOC-03 Psl 9.4.20 & DOC-05 OS MEP: Cast Iron (Besi Tuang) lapis bitumen",
+      "rekomendasi_qc": "Cocokkan dengan spesifikasi item pada BoQ dan gambar detail atap."
+    },
+    {
+      "id": "RFI-028",
+      "divisi": "MEP",
+      "severity": "MEDIUM",
+      "topik": "Perbedaan Plambing (DOC-03 Bab 9 vs OS MEP)",
+      "konflik_a": "RKS: Pompa Transfer End Suction, Filter Manual Backwash, Air Panas PPR PN-20, Vent PVC AW",
+      "konflik_b": "OS MEP: Vertical Multi Stage, Automatic Backwash, Air Panas PPR PN-25, Vent PVC Kelas D, Kitchen PP Acoustic",
+      "rekomendasi_qc": "Sinkronkan dengan daftar kuantitas (BoQ) dan skematik plambing."
+    },
+    {
+      "id": "RFI-028_HVAC",
+      "divisi": "MEP",
+      "severity": "HIGH",
+      "topik": "Konflik Sistem AC & Suhu Desain (DOC-03 Bab 16 vs OS MEP)",
+      "konflik_a": "DOC-03 mencampur Single Split Inverter, VRF/VRV, dan Air Cooled Chiller; suhu 20-24°C vs 25+-1°C; typo RH '78°C'",
+      "konflik_b": "DOC-05 OS MEP: AC Single System",
+      "rekomendasi_qc": "Kunci acuan pada Schedule Peralatan AC di Gambar DED dan BoQ."
+    },
+    {
+      "id": "RFI-029",
+      "divisi": "MEP",
+      "severity": "HIGH",
+      "topik": "Perbedaan Elektrikal Utama (DOC-03 Bab 2 vs OS MEP)",
+      "konflik_a": "RKS: PDTM SF6 14,5 kA, Trafo Class F1 Dd6/Dd0, Box lampu 0,5 mm, Stop kontak 13/15 A, Tray 2,0 mm",
+      "konflik_b": "OS MEP: PDTM VCB 16 kA, Trafo Class B Dyn5, Box lampu 0,7 mm, Stop kontak 10/16 A, Tray 1,8 mm, tambah AFDD",
+      "rekomendasi_qc": "Wajib RFI tertulis sebelum pabrikasi PDTM, Trafo, dan LVMDP."
+    },
+    {
+      "id": "RFI-030",
+      "divisi": "MEP",
+      "severity": "HIGH",
+      "topik": "Upgrade ICT & CCTV (DOC-03 Bab 6-7 vs OS MEP)",
+      "konflik_a": "RKS: LAN/OM3, Wi-Fi 802.11ac, Cam 4 MP ('sensor suhu'), Server DDR2/Win Server 2003, Client Win 7 32-bit, UTP '90-200 m'",
+      "konflik_b": "OS MEP: GPON Single-Mode OS2, Wi-Fi 6, Cam 8 MP (typo 2560x1920), PC i5/RTX 8 GB/Win 10-11 Pro, Server Xeon Silver DDR4/5",
+      "rekomendasi_qc": "Gunakan spesifikasi modern pada OS MEP setelah konfirmasi dengan BoQ/Perencana."
+    },
+    {
+      "id": "RFI-031",
+      "divisi": "MEP",
+      "severity": "LOW",
+      "topik": "Typo Format Excel & Kurva pada DOC-03 & DOC-05 OS MEP",
+      "konflik_a": "PF lampu '0.0625', PF Genset/UPS '00:08', Alarm Bell '12:03 AM', PF UPS CCTV '10,8', gambar kurva fire pump 750 GPM (teks 1000 GPM)",
+      "konflik_b": "Nilai teknis wajar: PF lampu >=0,9; PF genset/UPS 0,8; kurva sesuai 1000 GPM/110 m",
+      "rekomendasi_qc": "Konfirmasi nilai benar agar tidak menghambat pemeriksaan brosur approval."
+    },
+    {
+      "id": "RFI-032",
+      "divisi": "MEP",
+      "severity": "HIGH",
+      "topik": "Pasal Hilang / Terpotong dari PDF RKS MEP",
+      "konflik_a": "Daftar Isi DOC-03 mencantumkan Pasal 10.3 (Spesifikasi & Konstruksi IPAL) serta Referensi Produk di tiap bab, dan bab lompat 11 -> 16",
+      "konflik_b": "Isi Pasal 10.3 dan Referensi Produk hilang di badan DOC-03 (sebagian tertutup oleh DOC-05 OS MEP)",
+      "rekomendasi_qc": "Minta kelengkapan spesifikasi detail IPAL (kapasitas m3/hari & baku mutu efluen) kepada Perencana/MK."
+    }
+  ],
+  "glossary": [
+    {
+      "istilah": "WCR (Water-Cement Ratio)",
+      "kategori": "Struktur",
+      "arti": "Perbandingan berat air terhadap berat semen/pengikat dalam adukan beton. Makin kecil angkanya (maks. 0,40), beton makin rapat, kedap, dan kuat namun butuh plasticizer."
+    },
+    {
+      "istilah": "Fly Ash (Abu Terbang)",
+      "kategori": "Struktur",
+      "arti": "Bahan pozzolan halus dari pembakaran batu bara untuk mengganti sebagian semen agar beton lebih padat, tahan sulfat, dan panas hidrasinya lebih rendah."
+    },
+    {
+      "istilah": "Plasticizer & Retarder",
+      "kategori": "Struktur",
+      "arti": "Zat aditif beton: Plasticizer mempermudah kerja/aliran beton tanpa tambah air; Retarder memperlambat pengerasan awal saat cuaca panas atau jarak kirim jauh."
+    },
+    {
+      "istilah": "OMC & MDD",
+      "kategori": "Struktur/Kawasan",
+      "arti": "Optimum Moisture Content (kadar air ideal) untuk mencapai Maximum Dry Density (kepadatan kering maksimum tanah) saat dipadatkan."
+    },
+    {
+      "istilah": "CBR (California Bearing Ratio)",
+      "kategori": "Struktur/Kawasan",
+      "arti": "Nilai persentase kekuatan daya dukung tanah atau lapis pondasi jalan terhadap penetrasi beban standar."
+    },
+    {
+      "istilah": "COL (Cut-Off Level)",
+      "kategori": "Struktur",
+      "arti": "Elevasi batas pemotongan kepala tiang pondasi (bore pile/tiang pancang) tempat sambungan ke pile cap."
+    },
+    {
+      "istilah": "Laitance",
+      "kategori": "Struktur",
+      "arti": "Lapisan buih semen lemah/berkapur di permukaan beton pasca-cor yang wajib dibuang/dikasarkan sebelum sambungan cor lanjut."
+    },
+    {
+      "istilah": "Camber (Lawan Lendut)",
+      "kategori": "Struktur",
+      "arti": "Lengkungan ke atas yang sengaja dibuat pada bekisting balok/pelat/rangka baja agar saat terbebani tidak melendut melebihi garis datar."
+    },
+    {
+      "istilah": "Shoring & Reshoring",
+      "kategori": "Struktur",
+      "arti": "Shoring adalah perancah utama saat mengecor; Reshoring adalah pemasangan kembali tiang penyangga sementara setelah buka bekisting sampai beton mencapai umur kuat tekan penuh."
+    },
+    {
+      "istilah": "Construction Joint vs Control Joint",
+      "kategori": "Struktur",
+      "arti": "Construction Joint adalah batas berhenti dan lanjut cor; Control Joint adalah celah/irisan terencana untuk mengarahkan retak susut beton agar lurus."
+    },
+    {
+      "istilah": "Pour Strip",
+      "kategori": "Struktur",
+      "arti": "Jalur sempit pada pelat luas yang sengaja ditunda pengecorannya (min. 7 hari) agar susut awal panel kiri-kanan selesai duluan."
+    },
+    {
+      "istilah": "Chamfer",
+      "kategori": "Struktur",
+      "arti": "Pinggulan sudut 45 derajat (20 mm) pada bekisting agar sudut beton ekspos tidak tajam dan tidak mudah gompal."
+    },
+    {
+      "istilah": "HSFG (High Strength Friction Grip)",
+      "kategori": "Struktur",
+      "arti": "Baut baja mutu tinggi yang menyalurkan gaya melalui gesekan rapat antar pelat akibat gaya tarik/torsi pengencangan tinggi."
+    },
+    {
+      "istilah": "NDT (UT & RT)",
+      "kategori": "Struktur",
+      "arti": "Non-Destructive Test untuk sambungan las baja tanpa merusak: Ultrasonic Test (gelombang suara) dan Radiographic Test (sinar-X/gamma)."
+    },
+    {
+      "istilah": "PIT & PDA Test",
+      "kategori": "Struktur",
+      "arti": "PIT (Pile Integrity Test) adalah uji ketuk regangan rendah untuk deteksi cacat badan tiang; PDA (Pile Driving Analyzer) adalah uji beban dinamik dengan hammer berat untuk estimasi daya dukung tiang."
+    },
+    {
+      "istilah": "BMT vs TCT",
+      "kategori": "Struktur/Arsitektur",
+      "arti": "Base Metal Thickness adalah ketebalan baja murni tanpa coating; Total Coated Thickness adalah ketebalan total termasuk lapisan anti-karat/cat."
+    },
+    {
+      "istilah": "Mill Scale & Tack Welding",
+      "kategori": "Struktur",
+      "arti": "Mill scale adalah kerak oksida besi bawaan pabrik pada baja; Tack welding adalah las cantum sementara untuk menahan posisi sebelum las penuh."
+    },
+    {
+      "istilah": "Carmix",
+      "kategori": "Struktur",
+      "arti": "Truk mixer beton self-loading yang menimbang, mencampur, dan menuang beton langsung di lokasi proyek terpencil."
+    },
+    {
+      "istilah": "AAC / Thinbed",
+      "kategori": "Arsitektur",
+      "arti": "Autoclaved Aerated Concrete (bata ringan aerasi); Thinbed adalah mortar instan perekat tipis khusus bata ringan (tebal 3 mm)."
+    },
+    {
+      "istilah": "PVDF 70/30",
+      "kategori": "Arsitektur",
+      "arti": "Polyvinylidene Fluoride — lapisan cat fluorokarbon tahan cuaca ekstrem & UV pada panel ACP eksterior (garansi warna 20 tahun)."
+    },
+    {
+      "istilah": "MCM & FCM",
+      "kategori": "Arsitektur",
+      "arti": "Modified Clay Material (pelapis dinding fleksibel serbuk batu/tanah liat 3 mm); Fiber Cement Material (panel semen serat non-asbes 9 mm)."
+    },
+    {
+      "istilah": "Low VOC",
+      "kategori": "Arsitektur",
+      "arti": "Volatile Organic Compounds rendah — cat ramah lingkungan dengan emisi uap kimia beracun sangat rendah."
+    },
+    {
+      "istilah": "DFT (Dry Film Thickness)",
+      "kategori": "Arsitektur/Struktur",
+      "arti": "Ketebalan lapisan cat sesudah mengering sempurna (diukur dalam satuan mikron)."
+    },
+    {
+      "istilah": "Intumescent (Firestop)",
+      "kategori": "Arsitektur",
+      "arti": "Material penyekat api yang otomatis mengembang (10x-30x) saat terkena suhu tinggi kebakaran untuk menutup rapat celah pipa/kabel dari rambatan api & asap."
+    },
+    {
+      "istilah": "Friction Stay",
+      "kategori": "Arsitektur",
+      "arti": "Engsel khusus jendela casement yang menahan bukaan agar stabil dan membatasi bukaan aman (maks. 15 cm di gedung sekolah)."
+    },
+    {
+      "istilah": "FAT, SLO & SLF",
+      "kategori": "MEP",
+      "arti": "FAT (Factory Acceptance Test) uji di pabrik; SLO (Sertifikat Laik Operasi) syarat menyalakan PLN; SLF (Sertifikat Laik Fungsi) izin kelayakan bangunan dari Pemda."
+    },
+    {
+      "istilah": "PDTM / PDTR (LVMDP)",
+      "kategori": "MEP",
+      "arti": "Panel Distribusi Tegangan Menengah (20 kV) dan Panel Distribusi Tegangan Rendah (380/220 V)."
+    },
+    {
+      "istilah": "Form 3b / Form 2b",
+      "kategori": "MEP",
+      "arti": "Tingkat penyekatan internal kompartemen panel listrik demi keamanan operator saat pemeliharaan."
+    },
+    {
+      "istilah": "SF6 & VCB",
+      "kategori": "MEP",
+      "arti": "Media pemadam busur api kubikel 20 kV: gas Sulfur Hexafluoride (SF6) atau ruang hampa udara pada Vacuum Circuit Breaker (VCB)."
+    },
+    {
+      "istilah": "AFDD (Arc Fault Detection Device)",
+      "kategori": "MEP",
+      "arti": "Gawai pengaman pintar di panel TR yang mendeteksi percikan api halus (busur listrik) pada kabel untuk mencegah kebakaran listrik."
+    },
+    {
+      "istilah": "Partial Discharge (pC)",
+      "kategori": "MEP",
+      "arti": "Peluahan muatan parsial di rongga kecil isolasi trafo/kabel; kriteria lulus trafo <=10 pC."
+    },
+    {
+      "istilah": "LSOH & FRC",
+      "kategori": "MEP",
+      "arti": "Low Smoke Zero Halogen (kabel minim asap & tanpa gas korosif saat terbakar); Fire Resistant Cable (kabel tahan api 950°C 2-3 jam berlapis mica tape)."
+    },
+    {
+      "istilah": "Megger & Thermography Test",
+      "kategori": "MEP",
+      "arti": "Megger mengukur tahanan isolasi kabel (min. 500 kOhm @1.000 V); Thermography/Infra Red mendeteksi titik panas (hot spot) sambungan panel."
+    },
+    {
+      "istilah": "AMF & Cooling Down",
+      "kategori": "MEP",
+      "arti": "Automatic Main Failure (modul auto-start genset saat PLN padam); Cooling down adalah waktu genset jalan tanpa beban sebelum mati agar mesin dingin bertahap."
+    },
+    {
+      "istilah": "GPON, OLT & ONU",
+      "kategori": "MEP",
+      "arti": "Jaringan fiber optik pasif: OLT (perangkat pusat di server) mendistribusikan sinyal lewat splitter optik ke ONU (perangkat penerima di ruangan)."
+    },
+    {
+      "istilah": "WDR & IK10",
+      "kategori": "MEP",
+      "arti": "Wide Dynamic Range (kamera tetap jelas melawan cahaya terang); IK10 (rating ketahanan benturan fisik/vandalisme tertinggi)."
+    },
+    {
+      "istilah": "PPR PN-10/20/25 & Heat Fusion",
+      "kategori": "MEP",
+      "arti": "Pipa Polypropylene Random dengan rating tekanan 10/20/25 bar yang disambung secara pelelehan panas (tanpa lem)."
+    },
+    {
+      "istilah": "QDC / ADC",
+      "kategori": "MEP",
+      "arti": "Quick/Auto Discharge Coupling — rel dudukan pompa celup agar bisa diangkat tanpa pekerja masuk ke sump pit."
+    },
+    {
+      "istilah": "IG-541 & Vander Heide",
+      "kategori": "MEP",
+      "arti": "IG-541 adalah gas pemadam bersih inert (aman untuk elektronik/manusia); Vander Heide adalah standar kopling selang hydrant."
+    },
+    {
+      "istilah": "Brazing & Flushing N2",
+      "kategori": "MEP",
+      "arti": "Las perak pipa tembaga AC sambil mengalirkan gas Nitrogen di dalam pipa agar bebas jelaga/kerak oksidasi; flushing membersihkan pipa dengan semprotan N2."
+    },
+    {
+      "istilah": "COP & NC",
+      "kategori": "MEP",
+      "arti": "Coefficient of Performance (rasio efisiensi pendinginan AC); Noise Criteria (standar batas kebisingan ruangan)."
+    },
+    {
+      "istilah": "BJLS",
+      "kategori": "MEP",
+      "arti": "Baja Lapis Seng untuk ducting AC/exhaust (BJLS 60 s/d 100 = tebal 0,60 s/d 1,00 mm)."
+    },
+    {
+      "istilah": "MDP 2024",
+      "kategori": "Kawasan",
+      "arti": "Manual Desain Perkerasan Jalan No. 03/M/BM/2024 (Ditjen Bina Marga) — acuan mutlak jalan kawasan SR NTT."
+    },
+    {
+      "istilah": "Subgrade, LFA B & LFA A",
+      "kategori": "Kawasan",
+      "arti": "Susunan struktur jalan: Tanah dasar (Subgrade) -> Lapis Fondasi Agregat Kelas B (sub-base) -> Kelas A (base course)."
+    },
+    {
+      "istilah": "Los Angeles Abrasion Test",
+      "kategori": "Kawasan",
+      "arti": "Uji ketahanan aus/kekerasan batu pecah dalam drum baja berputar 500 putaran bersama bola besi."
+    },
+    {
+      "istilah": "DCP & Proof Riding Test",
+      "kategori": "Kawasan",
+      "arti": "DCP mengukur CBR lapangan dengan tumbukan konus baja; Proof Riding melindas permukaan jalan memakai truk >=8 ton untuk cek amblas/membal."
+    },
+    {
+      "istilah": "Prime Coat vs Tack Coat",
+      "kategori": "Kawasan",
+      "arti": "Prime Coat meresap ke agregat LFA A (>=10 mm); Tack Coat adalah lem perekat tipis antar-lapisan aspal."
+    },
+    {
+      "istilah": "HRS-WC & Marshall Test",
+      "kategori": "Kawasan",
+      "arti": "Hot Rolled Sheet Wearing Course (aspal lapis aus bergradasi senjang tebal 50 mm); Marshall Test menguji stabilitas, flow, VIM, dan VFA aspal."
+    },
+    {
+      "istilah": "PTR & Cold Milling Machine",
+      "kategori": "Kawasan",
+      "arti": "Pneumatic Tire Roller (pemadat roda ban karet aspal); Cold Milling adalah mesin pengupas aspal gagal mutu."
+    },
+    {
+      "istilah": "Invert Level & TBM",
+      "kategori": "Kawasan",
+      "arti": "Invert level adalah elevasi dasar dalam saluran air; Temporary Bench Mark adalah patok elevasi bantu tiap 50 m."
+    },
+    {
+      "istilah": "SKSHH",
+      "kategori": "Kawasan",
+      "arti": "Surat Keterangan Sahnya Hasil Hutan — dokumen bukti legalitas kayu bouwplank."
+    }
+  ]
+}
