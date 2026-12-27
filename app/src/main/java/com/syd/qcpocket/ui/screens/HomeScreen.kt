@@ -217,7 +217,7 @@ fun HomeScreen(
             item {
                 Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)) {
                     Text(
-                        text = "Hasil Pencarian "${searchQuery.trim()}"",
+                        text = "Hasil Pencarian \"${searchQuery.trim()}\"",
                         style = MaterialTheme.typography.titleLarge,
                         color = c.ink
                     )
