@@ -52,6 +52,7 @@ import com.syd.qcpocket.ui.components.NotionCard
 import com.syd.qcpocket.ui.components.NotionPillTab
 import com.syd.qcpocket.ui.components.NotionSearchBar
 import com.syd.qcpocket.ui.components.NotionTagChip
+import com.syd.qcpocket.ui.components.SmartBulletList
 import com.syd.qcpocket.ui.theme.Notion
 import com.syd.qcpocket.ui.theme.NotionRadius
 
@@ -211,7 +212,7 @@ private fun SniVsRksTabContent(
                     Column(modifier = Modifier.padding(10.dp)) {
                         Text("STANDAR SNI / UMUM", style = MaterialTheme.typography.labelSmall, color = c.steel)
                         Spacer(Modifier.height(2.dp))
-                        Text(param.standarSni, style = MaterialTheme.typography.bodyMedium, color = c.charcoal)
+                        SmartBulletList(rawText = param.standarSni, textColor = c.charcoal, bulletColor = c.steel)
                     }
                 }
                 Spacer(Modifier.height(8.dp))
@@ -226,7 +227,7 @@ private fun SniVsRksTabContent(
                     Column(modifier = Modifier.padding(10.dp)) {
                         Text("SYARAT RKS PROYEK SR NTT", style = MaterialTheme.typography.labelSmall, color = c.linkBlue)
                         Spacer(Modifier.height(2.dp))
-                        Text(param.syaratRks, style = MaterialTheme.typography.bodyMedium, color = c.ink)
+                        SmartBulletList(rawText = param.syaratRks, textColor = c.ink, bulletColor = c.linkBlue)
                         Spacer(Modifier.height(6.dp))
                         Text(
                             text = "Rujukan: ${param.referensiRks}",
@@ -248,7 +249,7 @@ private fun SniVsRksTabContent(
                         Column(modifier = Modifier.padding(10.dp)) {
                             Text("CATATAN & RED FLAGS QC", style = MaterialTheme.typography.labelSmall, color = c.brandOrangeDeep)
                             Spacer(Modifier.height(2.dp))
-                            Text(param.catatanQc, style = MaterialTheme.typography.bodyMedium, color = c.ink)
+                            SmartBulletList(rawText = param.catatanQc, textColor = c.ink, bulletColor = c.brandOrangeDeep)
                         }
                     }
                 }

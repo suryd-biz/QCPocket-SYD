@@ -36,7 +36,11 @@ import com.syd.qcpocket.ui.components.NotionCard
 import com.syd.qcpocket.ui.components.NotionPillTab
 import com.syd.qcpocket.ui.components.NotionPrimaryButton
 import com.syd.qcpocket.ui.components.NotionSearchBar
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.material3.Surface
 import com.syd.qcpocket.ui.components.NotionTagChip
+import com.syd.qcpocket.ui.components.SmartBulletList
+import com.syd.qcpocket.ui.theme.NotionRadius
 import com.syd.qcpocket.ui.theme.Notion
 
 @Composable
@@ -171,13 +175,46 @@ fun RfiTrackerScreen(
                         NotionTagChip(rfi.divisi, c.surfaceSoft, c.slate)
                     }
                     Spacer(Modifier.height(8.dp))
-                    Text(rfi.topik, style = MaterialTheme.typography.titleMedium, color = c.ink)
+                    Text(rfi.topik, style = MaterialTheme.typography.titleLarge, color = c.ink)
+                    Spacer(Modifier.height(10.dp))
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = NotionRadius.md,
+                        color = c.tintRose.copy(alpha = 0.45f),
+                        border = BorderStroke(1.dp, c.error.copy(alpha = 0.22f))
+                    ) {
+                        Column(modifier = Modifier.padding(10.dp)) {
+                            Text("VERSI A", style = MaterialTheme.typography.labelSmall, color = c.error)
+                            Spacer(Modifier.height(4.dp))
+                            SmartBulletList(rawText = rfi.konflikA, textColor = c.ink, bulletColor = c.error)
+                        }
+                    }
                     Spacer(Modifier.height(6.dp))
-                    Text("A: ${rfi.konflikA}", style = MaterialTheme.typography.bodyMedium, color = c.charcoal)
-                    Spacer(Modifier.height(2.dp))
-                    Text("B: ${rfi.konflikB}", style = MaterialTheme.typography.bodyMedium, color = c.charcoal)
-                    Spacer(Modifier.height(8.dp))
-                    Text("Rekomendasi: ${rfi.rekomendasiQc}", style = MaterialTheme.typography.bodyMedium, color = c.success)
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = NotionRadius.md,
+                        color = c.tintSky.copy(alpha = 0.45f),
+                        border = BorderStroke(1.dp, c.linkBlue.copy(alpha = 0.22f))
+                    ) {
+                        Column(modifier = Modifier.padding(10.dp)) {
+                            Text("VERSI B / PEMBANDING", style = MaterialTheme.typography.labelSmall, color = c.linkBlue)
+                            Spacer(Modifier.height(4.dp))
+                            SmartBulletList(rawText = rfi.konflikB, textColor = c.ink, bulletColor = c.linkBlue)
+                        }
+                    }
+                    Spacer(Modifier.height(6.dp))
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = NotionRadius.md,
+                        color = c.tintMint.copy(alpha = 0.55f),
+                        border = BorderStroke(1.dp, c.success.copy(alpha = 0.25f))
+                    ) {
+                        Column(modifier = Modifier.padding(10.dp)) {
+                            Text("REKOMENDASI QC", style = MaterialTheme.typography.labelSmall, color = c.success)
+                            Spacer(Modifier.height(4.dp))
+                            SmartBulletList(rawText = rfi.rekomendasiQc, textColor = c.ink, bulletColor = c.success)
+                        }
+                    }
                     Spacer(Modifier.height(10.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),

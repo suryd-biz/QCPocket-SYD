@@ -4,25 +4,27 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Sober Editorial White Card (12dp style) -->
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M34,26 L74,26 Q80,26 80,32 L80,76 Q80,82 74,82 L34,82 Q28,82 28,76 L28,32 Q28,26 34,26 Z" />
-    <!-- Top Calculator Display Strip (Notion Purple) -->
-    <path
-        android:fillColor="#6E44FF"
-        android:pathData="M35,33 L73,33 Q74,33 74,34 L74,47 Q74,48 73,48 L35,48 Q34,48 34,47 L34,34 Q34,33 35,33 Z" />
-    <!-- Checkmark inside display -->
+    <!-- Minimalist Geometric 'Q' Ring (wide safe margin: 34..74) -->
     <path
         android:strokeColor="#FFFFFF"
-        android:strokeWidth="3.2"
+        android:strokeWidth="5.2"
+        android:strokeLineCap="round"
+        android:pathData="M54,35 A19,19 0 1,1 53.99,35 Z" />
+    <!-- Precision Checkmark inside Ring (Notion Purple Accent) -->
+    <path
+        android:strokeColor="#8B6BFF"
+        android:strokeWidth="4.6"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
-        android:pathData="M45,40.5 L51.5,44.5 L63.5,36.5" />
-    <!-- Pastel Grid Keys -->
-    <path android:fillColor="#FDE047" android:pathData="M35,54 h10 v10 h-10 z" />
-    <path android:fillColor="#DCFCE7" android:pathData="M49,54 h10 v10 h-10 z" />
-    <path android:fillColor="#FFE8D6" android:pathData="M63,54 h10 v10 h-10 z" />
-    <path android:fillColor="#E0F2FE" android:pathData="M35,67 h10 v9 h-10 z" />
-    <path android:fillColor="#EDE9FE" android:pathData="M49,67 h24 v9 h-24 z" />
+        android:pathData="M45.5,54.5 L51.5,60.5 L63,48.5" />
+    <!-- Clean Q Tail Accent -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="5.2"
+        android:strokeLineCap="round"
+        android:pathData="M65.5,65.5 L73,73" />
+    <!-- Single Minimalist Dot Accent -->
+    <path
+        android:fillColor="#FDE047"
+        android:pathData="M73,37m-2.8,0a2.8,2.8 0,1 1,5.6 0a2.8,2.8 0,1 1,-5.6 0" />
 </vector>

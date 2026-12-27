@@ -4,22 +4,12 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Deep Notion Navy Canvas -->
+    <!-- Deep Notion Navy Minimalist Canvas -->
     <path
         android:fillColor="#111827"
         android:pathData="M0,0h108v108h-108z" />
-    <!-- Subtle mesh wire accent arc -->
+    <!-- Subtle geometric corner glow -->
     <path
-        android:strokeColor="#26354D"
-        android:strokeWidth="1.5"
-        android:pathData="M-10,82 Q54,24 118,74" />
-    <path
-        android:strokeColor="#26354D"
-        android:strokeWidth="1.2"
-        android:pathData="M18,-6 Q62,54 96,114" />
-    <!-- Brand-colored sticky-note dots (Notion aesthetic) -->
-    <path android:fillColor="#FDE047" android:pathData="M24,24m-3.2,0a3.2,3.2 0,1 1,6.4 0a3.2,3.2 0,1 1,-6.4 0" />
-    <path android:fillColor="#FB923C" android:pathData="M86,28m-2.8,0a2.8,2.8 0,1 1,5.6 0a2.8,2.8 0,1 1,-5.6 0" />
-    <path android:fillColor="#34D399" android:pathData="M22,82m-2.6,0a2.6,2.6 0,1 1,5.2 0a2.6,2.6 0,1 1,-5.2 0" />
-    <path android:fillColor="#F472B6" android:pathData="M84,84m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0" />
+        android:fillColor="#1B253B"
+        android:pathData="M108,0 L108,58 Q66,46 50,0 Z" />
 </vector>

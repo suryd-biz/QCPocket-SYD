@@ -318,9 +318,14 @@ fun HomeScreen(
             }
         }
 
-        // 3. PASTEL 5-DIVISION GRID
+        // 3. PASTEL 5-DIVISION GRID (IN SECTION CONTAINER)
         item {
-            Column(modifier = Modifier.padding(horizontal = 16.dp)) {
+            NotionCard(
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+                backgroundColor = c.surface,
+                borderColor = c.hairline,
+                padding = 14.dp
+            ) {
                 Text(
                     text = "Acuan SNI vs. RKS per Divisi",
                     style = MaterialTheme.typography.headlineMedium,
@@ -389,15 +394,26 @@ fun HomeScreen(
             }
         }
 
-        // 4. QUICK CALCULATORS GRID
+        // 4. QUICK CALCULATORS GRID (IN SECTION CONTAINER)
         item {
-            Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+            NotionCard(
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+                backgroundColor = c.surface,
+                borderColor = c.hairline,
+                padding = 14.dp
+            ) {
                 Text(
                     text = "Kalkulator QC Cepat",
                     style = MaterialTheme.typography.headlineMedium,
                     color = c.ink
                 )
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = "Hitung cepat konversi mutu, besi, volume beton, plesteran, aspal & drainase.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = c.slate
+                )
+                Spacer(Modifier.height(12.dp))
                 val calcs = CalculatorType.entries
                 val calcTints = listOf(c.tintLavender, c.tintPeach, c.tintSky, c.tintMint, c.tintYellow, c.tintRose)
                 calcs.chunked(2).forEachIndexed { rIdx, pair ->
@@ -440,10 +456,15 @@ fun HomeScreen(
             }
         }
 
-        // 5. BOOKMARKED QC PARAMETERS
+        // 5. BOOKMARKED QC PARAMETERS (IN SECTION CONTAINER)
         if (bookmarkedParams.isNotEmpty()) {
             item {
-                Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
+                NotionCard(
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+                    backgroundColor = c.surface,
+                    borderColor = c.hairline,
+                    padding = 14.dp
+                ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
                             imageVector = Icons.Rounded.Bookmark,

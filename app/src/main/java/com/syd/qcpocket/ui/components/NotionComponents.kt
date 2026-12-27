@@ -51,6 +51,9 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.Dp
@@ -649,6 +652,93 @@ fun GlossaryBottomSheet(
                 style = MaterialTheme.typography.bodyLarge,
                 color = c.charcoal
             )
+        }
+    }
+}
+
+
+/**
+ * Memecah teks spesifikasi RKS/SNI/RFI yang padat menjadi daftar poin yang mudah dipindai cepat di lapangan.
+ * Otomatis menebalkan label sebelum tanda titik dua (:) jika ada.
+ */
+fun splitIntoQcBullets(raw: String): List<String> {
+    val normalized = raw.trim()
+    if (normalized.isEmpty()) return emptyList()
+
+    // Lindungi singkatan umum agar tidak terpotong di tengah kalimat
+    val protected = normalized
+        .replace("Psl. ", "Psl__DOT__ ")
+        .replace("Hal. ", "Hal__DOT__ ")
+        .replace("No. ", "No__DOT__ ")
+        .replace("min. ", "min__DOT__ ")
+        .replace("Min. ", "Min__DOT__ ")
+        .replace("maks. ", "maks__DOT__ ")
+        .replace("Maks. ", "Maks__DOT__ ")
+        .replace("hr. ", "hr__DOT__ ")
+        .replace("mnt. ", "mnt__DOT__ ")
+        .replace("th. ", "th__DOT__ ")
+        .replace("bln. ", "bln__DOT__ ")
+        .replace("dtk. ", "dtk__DOT__ ")
+        .replace("dia. ", "dia__DOT__ ")
+        .replace("dll. ", "dll__DOT__ ")
+        .replace("dsb. ", "dsb__DOT__ ")
+        .replace("vs. ", "vs__DOT__ ")
+
+    // Pisah berdasarkan "; " atau ". " yang diikuti huruf kapital / angka / tanda kurung
+    val rawParts = protected
+        .split(Regex(";\\s+|\\.\\s+(?=[A-Z0-9(≥≤<>=+\-])"))
+        .map { part ->
+            part.replace("__DOT__", ".")
+                .trim()
+                .removeSuffix(".")
+                .trim()
+        }
+        .filter { it.isNotBlank() }
+
+    return if (rawParts.isEmpty()) listOf(normalized) else rawParts
+}
+
+@Composable
+fun SmartBulletList(
+    rawText: String,
+    textColor: Color = Notion.colors.ink,
+    bulletColor: Color = Notion.colors.primary,
+    modifier: Modifier = Modifier
+) {
+    val points = splitIntoQcBullets(rawText)
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(5.dp)
+    ) {
+        points.forEach { point ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.Top
+            ) {
+                Text(
+                    text = "•",
+                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                    color = bulletColor,
+                    modifier = Modifier.padding(end = 7.dp)
+                )
+                val colonIdx = point.indexOf(':')
+                val annotated = if (colonIdx in 2..46 && !point.substring(0, colonIdx).contains("http")) {
+                    buildAnnotatedString {
+                        withStyle(SpanStyle(fontWeight = FontWeight.SemiBold, color = textColor)) {
+                            append(point.substring(0, colonIdx + 1))
+                        }
+                        append(point.substring(colonIdx + 1))
+                    }
+                } else {
+                    AnnotatedString(point)
+                }
+                Text(
+                    text = annotated,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = textColor,
+                    modifier = Modifier.weight(1f)
+                )
+            }
         }
     }
 }
