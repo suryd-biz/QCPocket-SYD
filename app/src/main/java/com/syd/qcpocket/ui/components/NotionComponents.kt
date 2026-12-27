@@ -686,7 +686,7 @@ fun splitIntoQcBullets(raw: String): List<String> {
 
     // Pisah berdasarkan "; " atau ". " yang diikuti huruf kapital / angka / tanda kurung
     val rawParts = protected
-        .split(Regex(";\\s+|\\.\\s+(?=[A-Z0-9(≥≤<>=+\-])"))
+        .split(Regex(""";\s+|\.\s+(?=[A-Z0-9(≥≤<>=+-])"""))
         .map { part ->
             part.replace("__DOT__", ".")
                 .trim()
